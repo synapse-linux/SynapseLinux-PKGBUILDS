@@ -8,16 +8,17 @@ repository. This repository stores only `PKGBUILD`, generated `.SRCINFO` and
 bounded packaging documentation; downloaded archives and built packages are not
 committed.
 
-## Initial project set
+## Initial packages and mDNS alpha
 
 | Build order | Package | Canonical source |
 |---:|---|---|
 | 1 | `libsynapse-core` | <https://github.com/synapse-linux/libsynapse-core> |
-| 2 | `synapse-doc` | <https://github.com/synapse-linux/synapse-doc> |
-| 3 | `synapse-chart` | <https://github.com/synapse-linux/synapse-chart> |
-| 4 | `synapse-editor` | <https://github.com/synapse-linux/synapse-editor> |
-| 5 | `synapse-knowledge` | <https://github.com/synapse-linux/synapse-knowledge> |
-| 6 | `synapse-knowledge-gui` | <https://github.com/synapse-linux/synapse-knowledge-gui> |
+| 2 | `libsynapse-mdns` | <https://github.com/synapse-linux/libsynapse-mdns> |
+| 3 | `synapse-doc` | <https://github.com/synapse-linux/synapse-doc> |
+| 4 | `synapse-chart` | <https://github.com/synapse-linux/synapse-chart> |
+| 5 | `synapse-editor` | <https://github.com/synapse-linux/synapse-editor> |
+| 6 | `synapse-knowledge` | <https://github.com/synapse-linux/synapse-knowledge> |
+| 7 | `synapse-knowledge-gui` | <https://github.com/synapse-linux/synapse-knowledge-gui> |
 
 `packages.order` is the deterministic build order. Each recipe also declares
 its actual package-manager dependencies.
@@ -27,9 +28,13 @@ repositories use Git Flow: `main` remains the accepted release line and
 `develop` contains the latest qualified integration. Packaging a `develop`
 commit does not claim that it is a released or signed source tag.
 
-These six first-party projects are licensed under MIT on their current
-`develop` commits. Future recipes for external projects must retain their actual
-upstream licenses rather than inheriting the Synapse default.
+The six existing first-party sources above are licensed under MIT on their
+current `develop` commits. The new `libsynapse-mdns` recipe pins immutable public source
+commit `40b26675136eaea382c990edda7616b7bea33a63` and packages its MIT API/ABI 1
+SDK. It is an alpha **candidate**: source signature, signed package, target
+installation and promotion remain separate gates. Future recipes for external
+projects must retain their actual upstream licenses rather than inheriting the
+Synapse default.
 
 ## Third-party packages
 

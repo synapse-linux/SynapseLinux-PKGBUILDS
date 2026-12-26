@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
+pkgname=synapse-continuity
+pkgver=0.1.0.alpha1
+pkgrel=1
+pkgdesc='Synapse Continuity broker, encrypted peer transport, and non-activating Qt6 Touch Auxiliary Surface'
+arch=('x86_64')
+url='https://github.com/synapse-linux/synapse-continuity'
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'libsynapse-core' 'libsynapse-mdns' 'systemd-libs' 'wayland' 'json-c' 'openssl' 'qt6-base' 'qt6-declarative' 'qt6-quickcontrols2')
+makedepends=('gcc' 'make' 'pkgconf' 'wayland' 'qt6-tools' 'python')
+checkdepends=('python')
+options=('!lto' '!debug')
+_repo=synapse-continuity
+_commit=3bb423940e83dee4346b4e8cfd05789786068dd2
+_source_date_epoch=1798324307
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
+sha256sums=('44496dd31951dfbf68281940e2cd84fd159e5f3b47f013c60923b79b15bd926d')
+
+_baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
+_baseline_ldflags='-Wl,-z,relro,-z,now -pie'
+
+_sdk_args() {
+  SDK_ARGS=()
+  [[ -z ${SYNAPSE_CORE_ROOT:-} ]] || SDK_ARGS+=(CORE_ROOT="$SYNAPSE_CORE_ROOT")
+  [[ -z ${SYNAPSE_MDNS_ROOT:-} ]] || SDK_ARGS+=(MDNS_ROOT="$SYNAPSE_MDNS_ROOT")
+}
+
+build() {
+  cd "$_repo-$_commit"
+  _sdk_args
+  make clean "${SDK_ARGS[@]}"
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make all gui-all "${SDK_ARGS[@]}" \
+    CPPFLAGS='-D_FORTIFY_SOURCE=3' \
+    CFLAGS="$_baseline_cflags" \
+    LDFLAGS="$_baseline_ldflags"
+}
+
+check() {
+  cd "$_repo-$_commit"
+  _sdk_args
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make mdns-test input-lease-test \
+    clipboard-io-test trust-test display-test gui-test "${SDK_ARGS[@]}"
+}
+
+package() {
+  cd "$_repo-$_commit"
+  _sdk_args
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make DESTDIR="$pkgdir" PREFIX=/usr BUILD_GUI=1 install "${SDK_ARGS[@]}"
+}

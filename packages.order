@@ -1,5 +1,10 @@
 libsynapse-core
 libsynapse-mdns
+synapse-layers
+synapse-background
+synapse-shortcuts
+synapse-workspaces
+synapse-surface
 synapse-doc
 synapse-chart
 synapse-editor

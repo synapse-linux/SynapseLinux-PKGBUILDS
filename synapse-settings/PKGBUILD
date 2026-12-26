@@ -1,20 +1,26 @@
+# SPDX-License-Identifier: MIT
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-settings
 pkgver=1.1.0.alpha1
-pkgrel=1
-pkgdesc='Composition and layer settings provider with typed Audio and GoXLR popup mediation'
+pkgrel=2
+pkgdesc='Multi-section Synapse Settings provider (Audio, Network, Per-Session Isolation, Scheduler, Desktop)'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-settings'
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'libsynapse-core' 'json-c' 'qt6-base' 'qt6-declarative' 'qt6-quickcontrols2')
+depends=('glibc' 'gcc-libs' 'libsynapse-core' 'json-c' 'systemd-libs' 'openssl' 'qt6-base' 'qt6-declarative' 'qt6-quickcontrols2')
+optdepends=(
+  'networkmanager: native NetworkManager section over D-Bus'
+  'tor: local Tor SOCKS5h per-session network isolation'
+  'nftables: Phase 2 kernel cgroupv2 kill-switch via synapse-session-net-helper'
+)
 makedepends=('gcc' 'make' 'pkgconf' 'qt6-tools' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-settings
-_commit=ec87129
-_source_date_epoch=1788035241
+_commit=d2a33835075370dfe1ed2ce58bb8bb92c839b2ce
+_source_date_epoch=1798324122
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('4f704124c4a319cf289ad09eca4f9808e469806044f910ef76a518612289e709')
+sha256sums=('6fce8a1243ddc3a77fe3cc12e8ddd80acf527ba49c40ac4d4bb82dec1ea1a92a')
 
 _baseline_cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_cxxflags='-O2 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC -march=x86-64 -mtune=generic'
@@ -39,7 +45,9 @@ build() {
 check() {
   cd "$_repo-$_commit"
   _core_args
-  SOURCE_DATE_EPOCH="$_source_date_epoch" make test "${CORE_ARGS[@]}" BUILD_GUI=1
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make license-check test-plugin-manifest \
+    test-network test-session-network test-session-net-helper test-desktop test-install \
+    "${CORE_ARGS[@]}" BUILD_GUI=1
 }
 
 package() {
@@ -49,4 +57,5 @@ package() {
   install -D -m 0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -D -m 0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -D -m 0644 CHANGELOG.md "$pkgdir/usr/share/doc/$pkgname/CHANGELOG.md"
+  install -D -m 0644 docs/session-network-isolation.md "$pkgdir/usr/share/doc/$pkgname/session-network-isolation.md"
 }

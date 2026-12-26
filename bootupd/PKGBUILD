@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: MIT
+pkgname=bootupd
+pkgver=0.3.2
+pkgrel=2
+pkgdesc='Bootloader installation and updates for bootable system images'
+arch=('x86_64')
+url='https://github.com/coreos/bootupd'
+license=('Apache-2.0 AND (Apache-2.0 WITH LLVM-exception) AND BSD-3-Clause AND MIT AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (Unlicense OR MIT)')
+depends=('bash' 'coreutils' 'glibc' 'libgcc' 'openssl' 'systemd' 'util-linux')
+makedepends=('pkgconf' 'rust>=1.90')
+optdepends=('efibootmgr: manage UEFI boot entries')
+options=('!lto')
+source=(
+  "$url/releases/download/v$pkgver/$pkgname-$pkgver.crate"
+  "$url/releases/download/v$pkgver/$pkgname-$pkgver-vendor.tar.zstd"
+  "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+)
+noextract=("$pkgname-$pkgver.crate" "$pkgname-$pkgver-vendor.tar.zstd" "$pkgname-$pkgver.tar.gz")
+sha256sums=(
+  '4d98e0e799c53340069f6793c58bbee75c1cd321c19ffca35e5b18ea592682f4'
+  '81c8b92050a85af69f079455868cb1e2fae3345f976a7206b2d70e158ae25653'
+  '7323519fb230d0508e6a9ccbd65763d735fd6af713725aead6c3f015544c48fe'
+)
+
+prepare() {
+  cd "$srcdir"
+  bsdtar -xf "$pkgname-$pkgver.crate"
+  cd "$pkgname-$pkgver"
+  bsdtar -xf "$srcdir/$pkgname-$pkgver-vendor.tar.zstd"
+  # The release crate omits the fixtures referenced by upstream unit tests.
+  bsdtar -xf "$srcdir/$pkgname-$pkgver.tar.gz" --strip-components 1 "$pkgname-$pkgver/tests/fixtures"
+  install -d .cargo
+  cat > .cargo/config.toml <<'EOF'
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
+EOF
+}
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  export CARGO_HOME="$srcdir/cargo-home"
+  export RUSTFLAGS="-C target-cpu=x86-64 -C link-arg=-Wl,-z,relro,-z,now --remap-path-prefix=$srcdir=/usr/src/$pkgname"
+  cargo build --frozen --release --bin bootupd
+}
+
+check() {
+  cd "$srcdir/$pkgname-$pkgver"
+  export CARGO_HOME="$srcdir/cargo-home"
+  export RUSTFLAGS="-C target-cpu=x86-64 -C link-arg=-Wl,-z,relro,-z,now --remap-path-prefix=$srcdir=/usr/src/$pkgname"
+  cargo test --frozen --release --bin bootupd
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  make install-all DESTDIR="$pkgdir" PREFIX=/usr
+  local license_dir="$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 -t "$license_dir" LICENSE
+  find vendor -type f \( -iname 'licen[cs]e*' -o -iname 'copying*' -o -iname 'notice*' -o -iname 'copyright*' \) \
+    -exec cp --parents -t "$license_dir" -- {} +
+}

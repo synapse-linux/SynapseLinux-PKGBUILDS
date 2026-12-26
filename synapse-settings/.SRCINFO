@@ -1,7 +1,7 @@
 pkgbase = synapse-settings
 	pkgdesc = Multi-section Synapse Settings provider (Audio, Network, Per-Session Isolation, Scheduler, Desktop)
 	pkgver = 1.1.0.alpha1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/synapse-linux/synapse-settings
 	arch = x86_64
 	license = MIT
@@ -25,7 +25,7 @@ pkgbase = synapse-settings
 	optdepends = nftables: Phase 2 kernel cgroupv2 kill-switch via synapse-session-net-helper
 	options = !lto
 	options = !debug
-	source = synapse-settings-d2a33835075370dfe1ed2ce58bb8bb92c839b2ce.tar.gz::https://codeload.github.com/synapse-linux/synapse-settings/tar.gz/d2a33835075370dfe1ed2ce58bb8bb92c839b2ce
-	sha256sums = 6fce8a1243ddc3a77fe3cc12e8ddd80acf527ba49c40ac4d4bb82dec1ea1a92a
+	source = synapse-settings-8b0584f6c2bfc9f7ecb4b9d3a8b797a098faf606.tar.gz::https://codeload.github.com/synapse-linux/synapse-settings/tar.gz/8b0584f6c2bfc9f7ecb4b9d3a8b797a098faf606
+	sha256sums = 9e9964d7c0601739ebb20f131f787a515faef43dc04925e8616b97447ff1641f
 
 pkgname = synapse-settings

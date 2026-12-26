@@ -2,7 +2,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-settings
 pkgver=1.1.0.alpha1
-pkgrel=2
+pkgrel=3
 pkgdesc='Multi-section Synapse Settings provider (Audio, Network, Per-Session Isolation, Scheduler, Desktop)'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-settings'
@@ -17,10 +17,10 @@ makedepends=('gcc' 'make' 'pkgconf' 'qt6-tools' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-settings
-_commit=d2a33835075370dfe1ed2ce58bb8bb92c839b2ce
-_source_date_epoch=1798324122
+_commit=8b0584f6c2bfc9f7ecb4b9d3a8b797a098faf606
+_source_date_epoch=1798325619
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('6fce8a1243ddc3a77fe3cc12e8ddd80acf527ba49c40ac4d4bb82dec1ea1a92a')
+sha256sums=('9e9964d7c0601739ebb20f131f787a515faef43dc04925e8616b97447ff1641f')
 
 _baseline_cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_cxxflags='-O2 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC -march=x86-64 -mtune=generic'

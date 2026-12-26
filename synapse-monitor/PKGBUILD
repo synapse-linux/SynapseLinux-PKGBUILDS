@@ -1,7 +1,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-monitor
 pkgver=0.4.0.alpha4
-pkgrel=1
+pkgrel=2
 pkgdesc='Bounded read-only system monitor with JSON contracts and native TUI'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-monitor'
@@ -11,10 +11,10 @@ makedepends=('gcc' 'make')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-monitor
-_commit=2f6f7ee339562c87da1834621f3b969edbc2eba8
-_source_date_epoch=1788035241
+_commit=0f2067e13a4371273cbc0af8e544a2944a94918a
+_source_date_epoch=1798325619
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('99d68bb55fb4b1c8250a8e27727d1c8e1acc40b940b3551951ce35b2718ab20f')
+sha256sums=('c493c38ae8dbbe18f8f345e35b2e85054ecbe21acb1101749acbbc594c32b494')
 
 _baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

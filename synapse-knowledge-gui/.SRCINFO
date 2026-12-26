@@ -1,7 +1,7 @@
 pkgbase = synapse-knowledge-gui
 	pkgdesc = Standalone Qt 6 client for Synapse Knowledge providers
 	pkgver = 0.1.0.alpha6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/synapse-linux/synapse-knowledge-gui
 	arch = x86_64
 	license = MIT
@@ -20,7 +20,7 @@ pkgbase = synapse-knowledge-gui
 	depends = synapse-chart
 	options = !lto
 	options = !debug
-	source = synapse-knowledge-gui-a653be22a7a23defe9d76f67317f90304402cc31.tar.gz::https://codeload.github.com/synapse-linux/synapse-knowledge-gui/tar.gz/a653be22a7a23defe9d76f67317f90304402cc31
-	sha256sums = d75e9b258e0217596c3a28581766ba0cd3571f9043cfe530827be0754769185d
+	source = synapse-knowledge-gui-fe5f3ae34d246e5dedee76a0b57dbe93933d0161.tar.gz::https://codeload.github.com/synapse-linux/synapse-knowledge-gui/tar.gz/fe5f3ae34d246e5dedee76a0b57dbe93933d0161
+	sha256sums = 4c8e7713165fbfe3b6435138aadb6512272dd21288106b40d4d203e7bd2817ab
 
 pkgname = synapse-knowledge-gui

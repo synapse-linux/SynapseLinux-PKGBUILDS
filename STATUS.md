@@ -25,6 +25,26 @@ CRT advertises x86-64-v2/v3/v4. Host-built diagnostic packages remain rejected;
 the isolated container results supersede that failed environment, not the
 portability policy.
 
+## Consolidated Target A / B inventory (`feature/consolidate-pkgbuilds-target-a-b`)
+
+- **22 active packages in `packages.order`:** all pass `tools/check-metadata.sh`
+  (byte-identical `.SRCINFO` regeneration) with immutable public GitHub commit
+  URLs and exact SHA-256 digests, including:
+  - Target A overlay promotion recipes (`synapse-layers`, `synapse-background`,
+    `synapse-shortcuts`, `synapse-workspaces`, `synapse-surface`) and offline
+    vendored `bootupd` / `bootc` (`B0`).
+  - `synapse-settings` `1.1.0.alpha1-3` (`B5` + `A5`), `synapse-continuity`
+    `0.1.0.alpha1-1`, `synapse-files` `0.2.0.alpha20-1` (MIT CLI+TUI + `A5`).
+  - `synapse-monitor` `0.4.0.alpha4-2`, `synapse-knowledge-gui` `0.1.0.alpha6-2`,
+    and `synapse-video-gui` `0.1.0.dev6-2` updated to their pushed `A5` graphical
+    plugin manifest commits.
+- **3 pending recipes under `docs/pending-recipes/` (outside `packages.order`):**
+  `synapse-os-tools` (`K0/K1`, `B3`, `B4`, `B6`, `B0`), `synapse-ai-manager` (`B7`),
+  and `synapse-download-manager` (`B8`). All three pass full local `git archive`
+  `build()`, `check()`, and `package()` verification and await only creation/push
+  of their canonical GitHub repositories to pin exact `codeload.github.com`
+  SHA-256 digests.
+
 ## Still separate
 
 - The Sony VAIO has not been physically tested. The ELF result is a static

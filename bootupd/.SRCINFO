@@ -1,0 +1,29 @@
+pkgbase = bootupd
+	pkgdesc = Bootloader installation and updates for bootable system images
+	pkgver = 0.3.2
+	pkgrel = 2
+	url = https://github.com/coreos/bootupd
+	arch = x86_64
+	license = Apache-2.0 AND (Apache-2.0 WITH LLVM-exception) AND BSD-3-Clause AND MIT AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (Unlicense OR MIT)
+	makedepends = pkgconf
+	makedepends = rust>=1.90
+	depends = bash
+	depends = coreutils
+	depends = glibc
+	depends = libgcc
+	depends = openssl
+	depends = systemd
+	depends = util-linux
+	optdepends = efibootmgr: manage UEFI boot entries
+	noextract = bootupd-0.3.2.crate
+	noextract = bootupd-0.3.2-vendor.tar.zstd
+	noextract = bootupd-0.3.2.tar.gz
+	options = !lto
+	source = https://github.com/coreos/bootupd/releases/download/v0.3.2/bootupd-0.3.2.crate
+	source = https://github.com/coreos/bootupd/releases/download/v0.3.2/bootupd-0.3.2-vendor.tar.zstd
+	source = bootupd-0.3.2.tar.gz::https://github.com/coreos/bootupd/archive/refs/tags/v0.3.2.tar.gz
+	sha256sums = 4d98e0e799c53340069f6793c58bbee75c1cd321c19ffca35e5b18ea592682f4
+	sha256sums = 81c8b92050a85af69f079455868cb1e2fae3345f976a7206b2d70e158ae25653
+	sha256sums = 7323519fb230d0508e6a9ccbd65763d735fd6af713725aead6c3f015544c48fe
+
+pkgname = bootupd

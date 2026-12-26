@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: MIT
+pkgname=bootc
+pkgver=1.16.13
+pkgrel=1
+pkgdesc='Transactional Linux system deployment from OCI images'
+arch=('x86_64')
+url='https://github.com/bootc-dev/bootc'
+license=('Apache-2.0 AND BSD-3-Clause AND MIT AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (Unlicense OR MIT)')
+depends=(
+  'bash' 'composefs' 'coreutils' 'fuse3' 'glib2' 'glibc' 'libgcc'
+  'libselinux' 'openssl' 'ostree' 'pcre2' 'podman' 'skopeo' 'systemd' 'util-linux'
+  'zlib' 'zstd'
+)
+makedepends=('clang' 'go-md2man' 'pkgconf' 'rust>=1.91')
+optdepends=(
+  'bootupd: GRUB installation and bootloader updates'
+  'dracut: build an initramfs using the bootc module'
+)
+options=('!lto')
+source=(
+  "$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.zstd"
+  "$url/releases/download/v$pkgver/$pkgname-$pkgver-vendor.tar.zstd"
+)
+noextract=("$pkgname-$pkgver-vendor.tar.zstd")
+sha256sums=(
+  '44fa63e4d2efdc890ad59a3883077ad1f064e5d2fa72dd0d10ab0df2298d6d7c'
+  '892bdcf7499f977757061dedf9e676bbeae4997013cb16a291592d3d36a94614'
+)
+
+prepare() {
+  cd "$srcdir/$pkgname-$pkgver"
+  bsdtar -xf "$srcdir/$pkgname-$pkgver-vendor.tar.zstd"
+  # The manpage generator launches another Cargo process to inspect the CLI.
+  # Workspace configuration keeps that process on the same vendored sources.
+  printf '\n' >> .cargo/config.toml
+  cat .cargo/vendor-config.toml >> .cargo/config.toml
+}
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  export CARGO_HOME="$srcdir/cargo-home"
+  export CARGO_NET_OFFLINE=true
+  export RUSTFLAGS="-C target-cpu=x86-64 -C link-arg=-Wl,-z,relro,-z,now --remap-path-prefix=$srcdir=/usr/src/$pkgname"
+  cargo run --frozen --release -p xtask -- manpages
+  cargo build --frozen --release \
+    -p bootc -p bootc-initramfs-setup -p system-reinstall-bootc --bins
+}
+
+check() {
+  cd "$srcdir/$pkgname-$pkgver"
+  export CARGO_HOME="$srcdir/cargo-home"
+  export RUSTFLAGS="-C target-cpu=x86-64 -C link-arg=-Wl,-z,relro,-z,now --remap-path-prefix=$srcdir=/usr/src/$pkgname"
+  cargo test --frozen --release -p etc-merge
+  target/release/bootc --version
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  # make install generates completions from the binaries built in build().
+  make -o bin install SHELL=/bin/bash DESTDIR="$pkgdir" prefix=/usr
+  local license_dir="$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 -t "$license_dir" LICENSE LICENSE-APACHE LICENSE-MIT
+  find vendor -type f \( -iname 'licen[cs]e*' -o -iname 'copying*' -o -iname 'notice*' -o -iname 'copyright*' \) \
+    -exec cp --parents -t "$license_dir" -- {} +
+}

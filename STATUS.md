@@ -27,7 +27,7 @@ portability policy.
 
 ## Consolidated Target A / B inventory (`feature/consolidate-pkgbuilds-target-a-b`)
 
-- **22 active packages in `packages.order`:** all pass `tools/check-metadata.sh`
+- **23 active packages in `packages.order`:** all pass `tools/check-metadata.sh`
   (byte-identical `.SRCINFO` regeneration) with immutable public GitHub commit
   URLs and exact SHA-256 digests, including:
   - Target A overlay promotion recipes (`synapse-layers`, `synapse-background`,
@@ -38,6 +38,9 @@ portability policy.
   - `synapse-monitor` `0.4.0.alpha4-2`, `synapse-knowledge-gui` `0.1.0.alpha6-2`,
     and `synapse-video-gui` `0.1.0.dev6-2` updated to their pushed `A5` graphical
     plugin manifest commits.
+  - `ec-su_axb35-dkms` `0.0.f62c2c2-1` (upstream `cmetz/ec-su_axb35-linux`,
+    `GPL-2.0-only`, compile-verified against `6.18.60-2-cachyos-lts` and
+    `7.3.5-1-cachyos` headers with LLVM/Clang BTF).
 - **3 pending recipes under `docs/pending-recipes/` (outside `packages.order`):**
   `synapse-os-tools` (`K0/K1`, `B3`, `B4`, `B6`, `B0`), `synapse-ai-manager` (`B7`),
   and `synapse-download-manager` (`B8`). All three pass full local `git archive`

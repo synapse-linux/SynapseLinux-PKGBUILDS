@@ -11,7 +11,7 @@ as soon as the corresponding repositories are created and pushed under
 
 | Package | Source Repo (Local `develop`) | Pinned Commit | Status |
 |---|---|---|---|
-| `synapse-os-tools` | `synapse-os` | `7b85872d5c1a7f2dbff49f39ef41d7ab2f4d80b5` | Locally `git archive` build+check+package verified; awaiting GitHub repo creation |
+| `synapse-os-tools` | `synapse-os` | `1910814cb4ed75531493865738047d4eddb3cbe9` | Locally `git archive` build+check+package verified; awaiting GitHub repo creation |
 | `synapse-ai-manager` | `synapse-ai-manager` | `cfb275670ecaebfc5af04d683fe6bb203b7562bd` | Locally `git archive` build+check+package verified; awaiting GitHub repo creation |
 | `synapse-download-manager` | `synapse-download-manager` | `7df4ad73345c2b849610f37a6887362b8b09c694` | Locally `git archive` build+check+package verified; awaiting GitHub repo creation |
 

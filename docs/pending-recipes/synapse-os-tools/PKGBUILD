@@ -18,8 +18,8 @@ conflicts=('synapse-layers')
 provides=('synapse-layers')
 options=('!lto' '!debug')
 _repo=synapse-os
-_commit=7b85872d5c1a7f2dbff49f39ef41d7ab2f4d80b5
-_source_date_epoch=1798328416
+_commit=1910814cb4ed75531493865738047d4eddb3cbe9
+_source_date_epoch=1798332660
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-os is pushed to GitHub.
 sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')

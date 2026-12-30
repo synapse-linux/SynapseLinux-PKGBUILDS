@@ -2,18 +2,18 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-layers
 pkgver=0.1.0.alpha1
-pkgrel=1
+pkgrel=2
 pkgdesc='Read-only inspector for installed Synapse Linux semantic layer composition metadata'
 arch=('any')
 url='https://github.com/synapse-linux/synapse-os'
 license=('MIT')
-depends=('bash' 'util-linux')
+depends=('bash' 'util-linux' 'python')
 source=(
   'synapse-layers'
   'LICENSE'
 )
 sha256sums=(
-  '596c59c0ac15dc4cc26c5f7ef7755ee5f1bfd1fbb0e39160fba0e3a885d18ed3'
+  '424a850fa3b10e96ff3d8042bc89fd7fa197947ef8145290f59386f9293c9c1e'
   'f83d3e90e0ee9f98f04a46a0dd0cf4aae4846a61f145d1ffbc4501b8ab2a1dda'
 )
 
@@ -23,7 +23,7 @@ check() {
   local out
   out=$(bash "$srcdir/synapse-layers" --invalid 2>&1) || rc=$?
   [[ $rc -eq 2 ]]
-  [[ $out == 'usage: synapse-layers [list|lock|packages]' ]]
+  [[ $out == 'usage: synapse-layers [list|lock|packages|inspect|plan|export-oci|import-oci] [options]' ]]
 }
 
 package() {

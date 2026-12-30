@@ -2,19 +2,268 @@
 # SPDX-License-Identifier: MIT
 set -euo pipefail
 
-root=/usr/lib/synapse/composition
-case ${1:-list} in
+export LC_ALL=C
+
+self_path=$(readlink -f -- "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")
+self_dir=$(cd -- "$(dirname -- "$self_path")" && pwd)
+prefix_dir=$(cd -- "$self_dir/.." && pwd)
+
+if [[ -n ${SYNAPSE_COMPOSITION_DIR:-} ]]; then
+    root=$SYNAPSE_COMPOSITION_DIR
+elif [[ -d /usr/lib/synapse/composition ]]; then
+    root=/usr/lib/synapse/composition
+elif [[ -d $prefix_dir/lib/synapse/composition ]]; then
+    root=$prefix_dir/lib/synapse/composition
+else
+    root=/usr/lib/synapse/composition
+fi
+
+resolve_oci_engine() {
+    local candidate
+    if [[ -n ${SYNAPSE_OCI_LAYERS_BIN:-} ]]; then
+        printf '%s\n' "$SYNAPSE_OCI_LAYERS_BIN"
+        return 0
+    fi
+    for candidate in \
+        "$self_dir/synapse-oci-layers" \
+        /usr/bin/synapse-oci-layers \
+        /usr/lib/synapse/oci-layers.py; do
+        if [[ -r $candidate && -f $candidate ]]; then
+            printf '%s\n' "$candidate"
+            return 0
+        fi
+    done
+    printf '/usr/bin/synapse-oci-layers\n'
+}
+
+usage() {
+    cat >&2 <<'USAGE'
+usage: synapse-layers [list|lock|packages|inspect|plan|export-oci|import-oci] [options]
+USAGE
+}
+
+cmd_list() {
+    local fmt=text
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --format)
+                [[ $# -ge 2 ]] || { usage; exit 2; }
+                fmt=$2
+                shift 2
+                ;;
+            *)
+                usage
+                exit 2
+                ;;
+        esac
+    done
+    [[ -r $root/layers.tsv ]] || {
+        printf 'synapse-layers: composition layer table not found: %s/layers.tsv\n' "$root" >&2
+        exit 1
+    }
+    if [[ $fmt == json ]]; then
+        python3 -B - "$root/layers.tsv" <<'PY'
+import csv, json, pathlib, sys
+rows = []
+with pathlib.Path(sys.argv[1]).open("r", encoding="utf-8") as fh:
+    reader = csv.DictReader(fh, delimiter="\t")
+    for row in reader:
+        rows.append({
+            "layer": row.get("layer") or row.get("id") or "",
+            "type": row.get("type") or "",
+            "version": row.get("version") or "",
+        })
+print(json.dumps({"schema": "synapse.layers.list/v1", "layers": rows}, indent=2))
+PY
+    elif [[ $fmt == text ]]; then
+        if command -v column >/dev/null 2>&1; then
+            column -t -s $'\t' "$root/layers.tsv"
+        else
+            cat "$root/layers.tsv"
+        fi
+    else
+        usage
+        exit 2
+    fi
+}
+
+cmd_packages() {
+    local scope=all fmt=text pacman_root=/
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --requested) scope=requested; shift ;;
+            --installed) scope=installed; shift ;;
+            --all) scope=all; shift ;;
+            --pacman-root)
+                [[ $# -ge 2 ]] || { usage; exit 2; }
+                pacman_root=$2
+                shift 2
+                ;;
+            --format)
+                [[ $# -ge 2 ]] || { usage; exit 2; }
+                fmt=$2
+                shift 2
+                ;;
+            *)
+                usage
+                exit 2
+                ;;
+        esac
+    done
+    [[ $fmt == text || $fmt == json ]] || { usage; exit 2; }
+
+    python3 -B - "$root" "$scope" "$fmt" "$pacman_root" <<'PY'
+import json, pathlib, shutil, subprocess, sys
+
+comp_root = pathlib.Path(sys.argv[1])
+scope = sys.argv[2]
+fmt = sys.argv[3]
+pacman_root = pathlib.Path(sys.argv[4])
+
+req_file = comp_root / "layer-packages.tsv"
+lock_file = comp_root / "package-lock.tsv"
+
+requested = []
+if req_file.is_file():
+    lines = req_file.read_text(encoding="utf-8").splitlines()
+    for line in lines[1:]:
+        if not line.strip():
+            continue
+        parts = line.split("\t")
+        if len(parts) >= 2:
+            requested.append({"layer": parts[0], "package": parts[1]})
+elif scope in ("requested", "all"):
+    sys.stderr.write(f"synapse-layers: requested layer package table not found: {req_file}\n")
+    raise SystemExit(1)
+
+installed = []
+installed_source = "unavailable"
+if lock_file.is_file():
+    installed_source = "package-lock.tsv"
+    lines = lock_file.read_text(encoding="utf-8").splitlines()
+    start_idx = 1 if (lines and lines[0].startswith("package\t")) else 0
+    for line in lines[start_idx:]:
+        if not line.strip():
+            continue
+        parts = line.split("\t")
+        if len(parts) >= 2:
+            installed.append({"package": parts[0], "version": parts[1]})
+elif (pacman_root / "var/lib/pacman/local").is_dir() and shutil.which("pacman"):
+    proc = subprocess.run(
+        ["pacman", "-r", str(pacman_root), "-Q"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode == 0:
+        installed_source = "alpm-local-db"
+        for line in sorted(proc.stdout.splitlines()):
+            parts = line.strip().split(None, 1)
+            if len(parts) == 2:
+                installed.append({"package": parts[0], "version": parts[1]})
+
+if scope == "installed" and installed_source == "unavailable":
+    sys.stderr.write(
+        f"synapse-layers: installed package lock not found ({lock_file}) and ALPM database unavailable\n"
+    )
+    raise SystemExit(1)
+
+installed_names = {item["package"] for item in installed}
+requested_names = sorted({item["package"].split("=", 1)[0] for item in requested})
+missing_requested = (
+    [pkg for pkg in requested_names if pkg not in installed_names]
+    if installed_source != "unavailable"
+    else []
+)
+
+if fmt == "json":
+    payload = {
+        "schema": "synapse.layers.packages/v1",
+        "scope": scope,
+    }
+    if scope in ("requested", "all"):
+        payload["requestedSource"] = "layer-packages.tsv"
+        payload["requestedCount"] = len(requested)
+        payload["requestedIntents"] = requested
+    if scope in ("installed", "all"):
+        payload["installedSource"] = installed_source
+        payload["installedCount"] = len(installed)
+        payload["installedPackages"] = installed
+    if scope == "all":
+        payload["missingRequestedPackages"] = missing_requested
+    print(json.dumps(payload, indent=2))
+    raise SystemExit(0)
+
+if scope == "requested":
+    print("layer\tpackage")
+    for item in requested:
+        print(f"{item['layer']}\t{item['package']}")
+elif scope == "installed":
+    print("package\tversion")
+    for item in installed:
+        print(f"{item['package']}\t{item['version']}")
+else:
+    print(f"# Requested layer package intents (source: layer-packages.tsv, entries: {len(requested)})")
+    print("layer\tpackage")
+    for item in requested:
+        print(f"{item['layer']}\t{item['package']}")
+    print(f"\n# Installed package versions (source: {installed_source}, packages: {len(installed)})")
+    if installed_source == "unavailable":
+        print("# (no package-lock.tsv or local ALPM database available in this root)")
+    else:
+        print("package\tversion")
+        for item in installed:
+            print(f"{item['package']}\t{item['version']}")
+PY
+}
+
+subcmd=${1:-list}
+(( $# > 0 )) && shift || true
+
+case "$subcmd" in
     list)
-        column -t -s $'\t' "$root/layers.tsv"
+        cmd_list "$@"
         ;;
     lock)
+        [[ $# -eq 0 ]] || { usage; exit 2; }
+        [[ -r $root/composition.lock.json ]] || {
+            printf 'synapse-layers: composition lock not found: %s/composition.lock.json\n' "$root" >&2
+            exit 1
+        }
         cat "$root/composition.lock.json"
         ;;
     packages)
-        cat "$root/package-lock.tsv"
+        cmd_packages "$@"
+        ;;
+    inspect)
+        oci_engine=$(resolve_oci_engine)
+        if [[ ! -r $oci_engine ]]; then
+            printf 'synapse-layers: OCI layer engine not installed: %s\n' "$oci_engine" >&2
+            exit 1
+        fi
+        has_source=0
+        for arg in "$@"; do
+            if [[ $arg == --source || $arg == --source=* || $arg == -h || $arg == --help ]]; then
+                has_source=1
+                break
+            fi
+        done
+        if (( has_source )); then
+            exec python3 -B "$oci_engine" inspect "$@"
+        else
+            exec python3 -B "$oci_engine" inspect --source "$root" "$@"
+        fi
+        ;;
+    export-oci|import-oci|plan)
+        oci_engine=$(resolve_oci_engine)
+        if [[ ! -r $oci_engine ]]; then
+            printf 'synapse-layers: OCI layer engine not installed: %s\n' "$oci_engine" >&2
+            exit 1
+        fi
+        exec python3 -B "$oci_engine" "$subcmd" "$@"
         ;;
     *)
-        printf 'usage: synapse-layers [list|lock|packages]\n' >&2
+        usage
         exit 2
         ;;
 esac

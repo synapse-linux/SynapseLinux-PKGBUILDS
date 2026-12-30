@@ -15,7 +15,7 @@ top-level `<pkgname>/` directories and `packages.order` as soon as the consolida
 
 | Package Recipe | Source Repo | Consolidated Branch & Commit | Highlights |
 |---|---|---|---|
-| `synapse-os-tools` | `synapse-os` | `develop@47b2749bd6cfa381a59711a58a11d3cedbfff141` | `K0/K1` scheduler, `B3/B4/B6` isolation, `B0` OCI interop, Dual-WLAN, Z13 USB/UAS stability, Polkit overlay elevation, `arc42` |
+| `synapse-os-tools` | `synapse-os` | `develop@9d1a8a48dd28aea18cc8ec4721c399b67de45aa1` | `K0/K1` scheduler, `B3/B4/B6` isolation, `B0` OCI interop, Dual-WLAN, Z13 USB/UAS stability, Polkit overlay elevation, `arc42` |
 | `synapse-installer` | `synapse-installer` | `develop@c52d300b828df680ea37b806af70fded1531ae1c` | Ed25519 `release/v1`+`v2` (`B2`), USB4/removable disk detection, `--payload-installer`, Qt6/QML GUI + A5 `plugin.json`, `arc42` |
 | `synapse-files-phase2` (`synapse-files` + `synapse-files-gui`) | `synapse-files` + `semantic-icons` | `develop@42a5f12a71bad290943463ba6345b47925328b4f` + `main@1f7a6a7fc1a427580d464bb8f4fbc59bb60e2c6e` | Phase 2 split CLI+TUI + Qt6/QML GUI (`BUILD_GUI=1`) with scoped MIT Semantic Icons v2 (`43/43 public-mit`) + A5 `plugin.json` |
 | `synapse-surface` | `synapse-surface` | `develop@232cdaab4176ace3e8d0b689945a5acfa63d4362` | `0.1.0-alpha.7`: native Wayland `window` provider, `herdr-app` double-slide overlay pinning, Polkit prompt elevation, `arc42` |
@@ -48,7 +48,7 @@ top-level `<pkgname>/` directories and `packages.order` as soon as the consolida
 | `synapse-knowledge-gui` | `a37f8b878dc9c850e1090668f7ff34456cb66b97` | MIT + A5 `plugin.json` + `arc42` PASS |
 | `synapse-memory` | `82836b8bf768838b3f15f268dd4d6d38f518276d` | MIT + `arc42` PASS |
 | `synapse-monitor` | `7901db68acd297a9a5ac1ba15089db98683ed444` | MIT + A5 `plugin.json` + `arc42` PASS |
-| `synapse-os` | `47b2749bd6cfa381a59711a58a11d3cedbfff141` | Mixed/MIT (`license-check=PASS`) + `arc42` PASS |
+| `synapse-os` | `9d1a8a48dd28aea18cc8ec4721c399b67de45aa1` | Mixed/MIT (`license-check=PASS`) + `arc42` PASS |
 | `synapse-settings` | `8d7eef70838f290742b1899ddf39e4619bc0df41` | MIT + Dual-WLAN + `S1–S4` + A5 `plugin.json` + `arc42` PASS |
 | `synapse-shortcuts` | `9942cf7f97d5c7aae1dc5c932dd90f3c531109cd` | MIT + 69 shortcuts + `arc42` PASS |
 | `synapse-surface` | `232cdaab4176ace3e8d0b689945a5acfa63d4362` | MIT + window provider / overlay fix + `arc42` PASS |

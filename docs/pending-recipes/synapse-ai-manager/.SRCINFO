@@ -11,9 +11,10 @@ pkgbase = synapse-ai-manager
 	makedepends = pkgconf
 	depends = glibc
 	depends = json-c
+	depends = libsynapse-core
 	options = !lto
 	options = !debug
-	source = synapse-ai-manager-cfb275670ecaebfc5af04d683fe6bb203b7562bd.tar.gz::https://codeload.github.com/synapse-linux/synapse-ai-manager/tar.gz/cfb275670ecaebfc5af04d683fe6bb203b7562bd
-	sha256sums = 0b6dc4b3ca0df21b367f9b81211f6b57aefb85bb87183531e8a708be9574f2a9
+	source = synapse-ai-manager-d4ad4d7a5217b7ad294c5a8342f573e4e3bbab37.tar.gz::https://codeload.github.com/synapse-linux/synapse-ai-manager/tar.gz/d4ad4d7a5217b7ad294c5a8342f573e4e3bbab37
+	sha256sums = c6a024e33e821aa35f47323ad7c6e5ca4d8f8e592175bfb01158107ab60a7cfc
 
 pkgname = synapse-ai-manager

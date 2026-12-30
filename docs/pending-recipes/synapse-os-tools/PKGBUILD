@@ -7,7 +7,7 @@ pkgdesc='Synapse OS first-party scheduler, isolation (B3/B4/B6), OCI layer inter
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-os'
 license=('MIT')
-depends=('glibc' 'json-c' 'openssl' 'python' 'bash' 'util-linux' 'libei' 'wayland' 'systemd-libs' 'libxkbcommon')
+depends=('glibc' 'json-c' 'openssl' 'libsynapse-core' 'python' 'bash' 'util-linux' 'libei' 'wayland' 'systemd-libs' 'libxkbcommon')
 optdepends=(
   'qemu-system-x86: launch QEMU/KVM guests planned by synapse-vm'
   'scx-scheds: BPF sched_ext schedulers controlled by synapse-scheduler'
@@ -19,11 +19,11 @@ provides=('synapse-layers')
 replaces=('synapse-layers')
 options=('!lto' '!debug')
 _repo=synapse-os
-_commit=76c5776efc8e0dc6af3252747d184f631340510a
-_source_date_epoch=1798648648
+_commit=cb9cc542b2daa72787dd9b676a2da5c2afbdaf3a
+_source_date_epoch=1798653780
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-os is pushed to GitHub.
-sha256sums=('9bc40f41ff42119d1d30932d3446790f0effdcdc4f97c3c92db4c14513d83d83')
+sha256sums=('064d5dba22ed1fa9fb80f7004a819a099a2ab3136c1b1fb3f4cc76b181bf8562')
 
 build() {
   cd "$_repo-$_commit"

@@ -14,6 +14,7 @@ pkgbase = synapse-os-tools
 	depends = glibc
 	depends = json-c
 	depends = openssl
+	depends = libsynapse-core
 	depends = python
 	depends = bash
 	depends = util-linux
@@ -28,7 +29,7 @@ pkgbase = synapse-os-tools
 	replaces = synapse-layers
 	options = !lto
 	options = !debug
-	source = synapse-os-tools-76c5776efc8e0dc6af3252747d184f631340510a.tar.gz::https://codeload.github.com/synapse-linux/synapse-os/tar.gz/76c5776efc8e0dc6af3252747d184f631340510a
-	sha256sums = 9bc40f41ff42119d1d30932d3446790f0effdcdc4f97c3c92db4c14513d83d83
+	source = synapse-os-tools-cb9cc542b2daa72787dd9b676a2da5c2afbdaf3a.tar.gz::https://codeload.github.com/synapse-linux/synapse-os/tar.gz/cb9cc542b2daa72787dd9b676a2da5c2afbdaf3a
+	sha256sums = 064d5dba22ed1fa9fb80f7004a819a099a2ab3136c1b1fb3f4cc76b181bf8562
 
 pkgname = synapse-os-tools

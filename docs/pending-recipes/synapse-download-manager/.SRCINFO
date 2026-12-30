@@ -17,7 +17,7 @@ pkgbase = synapse-download-manager
 	optdepends = udisks2: explicit unprivileged removable-drive mounting (sdm mount)
 	options = !lto
 	options = !debug
-	source = synapse-download-manager-ab18ea18212df9ec55cc85ceeee7b2b56f0258a2.tar.gz::https://codeload.github.com/synapse-linux/synapse-download-manager/tar.gz/ab18ea18212df9ec55cc85ceeee7b2b56f0258a2
-	sha256sums = be28232e483f409ab9eda15aed0015a896905dcb4d7a0ab2a77234b0eb76139e
+	source = synapse-download-manager-8ce5a6097be3ccacb3a96126f13a9a3c1232ad4c.tar.gz::https://codeload.github.com/synapse-linux/synapse-download-manager/tar.gz/8ce5a6097be3ccacb3a96126f13a9a3c1232ad4c
+	sha256sums = 49875cb2d9b1d8ed460d711bf66178ffd1802a2b455a236ced8dc464bb5f2f1a
 
 pkgname = synapse-download-manager

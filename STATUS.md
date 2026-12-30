@@ -29,20 +29,26 @@ portability policy.
 
 - **23 active packages in `packages.order`:** all pass `tools/check-metadata.sh`
   (byte-identical `.SRCINFO` regeneration) with immutable public GitHub commit
-  URLs and exact SHA-256 digests, including:
-  - Target A overlay promotion recipes (`synapse-layers`, `synapse-background`,
-    `synapse-shortcuts`, `synapse-workspaces`, `synapse-surface`) and offline
-    vendored `bootupd` / `bootc` (`B0`).
-  - `synapse-settings` `1.1.0.alpha1-3` (`B5` + `A5`), `synapse-continuity`
-    `0.1.0.alpha1-1`, `synapse-files` `0.2.0.alpha20-1` (MIT CLI+TUI + `A5`).
-  - `synapse-monitor` `0.4.0.alpha4-2`, `synapse-knowledge-gui` `0.1.0.alpha6-2`,
-    and `synapse-video-gui` `0.1.0.dev6-2` updated to their pushed `A5` graphical
-    plugin manifest commits.
-  - `ec-su_axb35-dkms` `0.0.f62c2c2-1` (upstream `cmetz/ec-su_axb35-linux`,
-    `GPL-2.0-only`, compile-verified against `6.18.60-2-cachyos-lts` and
-    `7.3.5-1-cachyos` headers with LLVM/Clang BTF).
-- **8 staged recipes under `docs/pending-recipes/` (outside `packages.order`, awaiting GitHub push for `codeload.github.com` SHA-256 pinning):**
-  `synapse-os-tools` (`develop@e93956d`), `synapse-installer` (`develop@c52d300`, `release/v2` + Qt6 GUI + A5 `plugin.json`), `synapse-files-phase2` (`synapse-files` + `synapse-files-gui`, `develop@42a5f12` + `semantic-icons` `main@1f7a6a7` scoped MIT v2), `synapse-surface` (`develop@232cdaab`, `0.1.0.alpha7`), `synapse-settings` (`develop@8d7eef7`, Dual-WLAN + `S1–S4`), `libsynapse-mdns` (`develop@7c76d11`, API 1.1 continuous-watch), `synapse-ai-manager` (`develop@cfb2756`), and `synapse-download-manager` (`develop@7df4ad7`), plus the full 29-repository consolidated `develop` pin matrix in [`docs/pending-recipes/README.md`](docs/pending-recipes/README.md).
+  URLs and exact verified `codeload.github.com` SHA-256 digests, including all
+  **17** pushed consolidated `develop` source repositories:
+  - `libsynapse-core` `0.1.0.alpha1-3`, `libsynapse-mdns` `0.2.0.dev.20261027-1` (API 1.1 continuous-watch),
+    `synapse-background` `0.1.0.alpha2-4`, `synapse-shortcuts` `0.2.0.alpha4-5`,
+    `synapse-workspaces` `0.1.0.alpha7-4`, `synapse-surface` `0.1.0.alpha7-1`
+    (native Wayland `window` provider + `herdr-app` double-slide overlay + Polkit prompt elevation).
+  - `synapse-doc` `0.1.0.alpha3-2`, `synapse-chart` `0.1.0.alpha1-5`,
+    `synapse-editor` `0.1.0.alpha5-2`, `synapse-knowledge` `0.1.0.alpha5-2`
+    (SQLite 3.55+ FTS5 `contentless_delete` compatibility),
+    `synapse-knowledge-gui` `0.1.0.alpha6-3`.
+  - `synapse-monitor` `0.5.0.alpha13-7` (split `synapse-monitor` + `synapse-monitor-gui` + `A5`),
+    `synapse-settings` `1.1.0.alpha1-4` (Dual-WLAN + per-session WLAN isolation + `S1–S4` + `K2` + `A5`),
+    `synapse-continuity` `0.1.0.alpha1-1`, `synapse-files` `0.2.0.alpha20-2` (MIT CLI+TUI),
+    `synapse-video` `0.1.0.dev7-2`, `synapse-video-gui` `0.1.0.dev6-3`.
+  - Offline vendored `bootupd` / `bootc` (`B0`), `synapse-layers`, `synapse-hyprland`,
+    `synapse-quickshell`, and `ec-su_axb35-dkms` `0.0.f62c2c2-1`.
+- **5 staged recipes under `docs/pending-recipes/` (outside `packages.order`, awaiting GitHub repository creation):**
+  `synapse-os-tools` (`develop@e93956d`), `synapse-installer` (`develop@c52d300`),
+  `synapse-files-phase2` (`synapse-files` + `synapse-files-gui` consuming scoped MIT `semantic-icons` `main@1f7a6a7`),
+  `synapse-ai-manager` (`develop@cfb2756`), and `synapse-download-manager` (`develop@7df4ad7`).
 
 ## Still separate
 

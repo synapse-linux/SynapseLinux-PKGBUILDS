@@ -1,7 +1,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-video-gui
 pkgver=0.1.0.dev6
-pkgrel=2
+pkgrel=3
 pkgdesc='Qt 6 GUI projection for Synapse Video workflows'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-video-gui'
@@ -11,10 +11,10 @@ makedepends=('gcc' 'make' 'pkgconf' 'python' 'qt6-tools')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-video-gui
-_commit=618ced581a29c57039484416cd2939f17961d9f1
+_commit=8bcce97ea64a92c9e5d21ba7125bf2119f16aacf
 _source_date_epoch=1798325619
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('9d647d4502d2f2100fd292cb9cf39c9005e99d51e27d2cd82ed17ffd991aba5f')
+sha256sums=('02df1deeee32ede3693cda528828cfd6e777d1393da6f14a846bd89b0bead791')
 
 _baseline_cxxflags='-O2 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

@@ -3,7 +3,7 @@
 pkgbase=synapse-files
 pkgname=('synapse-files' 'synapse-files-gui')
 pkgver=0.2.0.alpha20
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-files'
 license=('MIT')

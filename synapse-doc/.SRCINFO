@@ -1,7 +1,7 @@
 pkgbase = synapse-doc
 	pkgdesc = Bounded console-first Markdown semantic parser and viewer
 	pkgver = 0.1.0.alpha3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/synapse-linux/synapse-doc
 	arch = x86_64
 	license = MIT
@@ -20,7 +20,7 @@ pkgbase = synapse-doc
 	optdepends = foot: graphical terminal launch
 	options = !lto
 	options = !debug
-	source = synapse-doc-16ada585fd8a92d66e2f55dde45dd0b49eaad767.tar.gz::https://codeload.github.com/synapse-linux/synapse-doc/tar.gz/16ada585fd8a92d66e2f55dde45dd0b49eaad767
-	sha256sums = 9aeb0226fb6fa8fbd02200e2ccda6e3c71e768df2bea41877a26e47e68f25597
+	source = synapse-doc-ddecd7afcd35a46fbd094cc768ad7e994e404d50.tar.gz::https://codeload.github.com/synapse-linux/synapse-doc/tar.gz/ddecd7afcd35a46fbd094cc768ad7e994e404d50
+	sha256sums = 04a9ff02587b1c7b6603cd6ad92d421f4ba731e2ceb2f147b1a49afd7739a12b
 
 pkgname = synapse-doc

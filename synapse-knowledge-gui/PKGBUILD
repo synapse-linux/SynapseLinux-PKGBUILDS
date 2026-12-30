@@ -1,7 +1,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-knowledge-gui
 pkgver=0.1.0.alpha6
-pkgrel=2
+pkgrel=3
 pkgdesc='Standalone Qt 6 client for Synapse Knowledge providers'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-knowledge-gui'
@@ -11,10 +11,10 @@ makedepends=('gcc' 'make' 'pkgconf' 'python' 'qt6-tools')
 checkdepends=('util-linux')
 options=('!lto' '!debug')
 _repo=synapse-knowledge-gui
-_commit=fe5f3ae34d246e5dedee76a0b57dbe93933d0161
+_commit=a37f8b878dc9c850e1090668f7ff34456cb66b97
 _source_date_epoch=1798325619
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('4c8e7713165fbfe3b6435138aadb6512272dd21288106b40d4d203e7bd2817ab')
+sha256sums=('9ba9f4cc0e1de9e5e19e0f4465056dec7b6bf036d0b7fc0752a296c651c3db9a')
 
 _baseline_cxxflags='-O2 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

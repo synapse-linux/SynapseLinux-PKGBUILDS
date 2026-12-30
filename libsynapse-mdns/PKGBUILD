@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
 # Maintainer: Synapse Linux packaging
 pkgname=libsynapse-mdns
-pkgver=0.1.0.alpha1
+pkgver=0.2.0.dev.20261027
 pkgrel=1
-pkgdesc='Shared API/ABI 1 mDNS SDK over Avahi'
+pkgdesc='Shared API/ABI 1.1 mDNS SDK over Avahi with continuous watch lifecycle'
 arch=('x86_64')
 url='https://github.com/synapse-linux/libsynapse-mdns'
 license=('MIT')
@@ -11,12 +11,12 @@ depends=('avahi>=0.8')
 makedepends=('avahi' 'pkgconf')
 options=('staticlibs' '!lto' '!debug')
 _repo=libsynapse-mdns
-_commit=40b26675136eaea382c990edda7616b7bea33a63
+_commit=7c76d119cbbd29de52e2c388c50f58dac4918991
 _source_date_epoch=1792301366
 _baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong'
 _baseline_ldflags='-Wl,-z,relro,-z,now'
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('ebbb616489756f40f29a2c8b07c1f5b39efc0fb1fc55f43ebe4cd596cac0e2bb')
+sha256sums=('b1eeba192b3907e3eefbf0b8b732854174b35fabb11e3217a2f0ee9c62363012')
 
 _build_flags() {
   local source_root="$srcdir/$_repo-$_commit"

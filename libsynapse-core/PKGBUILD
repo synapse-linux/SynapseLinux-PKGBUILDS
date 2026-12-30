@@ -1,7 +1,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=libsynapse-core
 pkgver=0.1.0.alpha1
-pkgrel=2
+pkgrel=3
 pkgdesc='Bounded C support library for Synapse first-party applications'
 arch=('x86_64')
 url='https://github.com/synapse-linux/libsynapse-core'
@@ -11,10 +11,10 @@ makedepends=('gcc' 'make')
 provides=('libsynapse-core.so=0-64')
 options=('!lto' '!debug')
 _repo=libsynapse-core
-_commit=386ae7cf6c29d5e09081ad5fc5d13a10086961f8
+_commit=2889523ed6142f0b15e5df20d8ca76a03055bca5
 _source_date_epoch=1788035241
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('8cb5f0be2146cfebdb05f178441b21059c1cb4b434fbd5792fc4ba5718c008d6')
+sha256sums=('c99f71188bf4cada7ae1849569da661171a5b08e9b58c52c37dd117cb099baa5')
 
 _baseline_cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now'

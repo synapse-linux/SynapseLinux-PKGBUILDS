@@ -1,7 +1,7 @@
 pkgbase = synapse-video-gui
 	pkgdesc = Qt 6 GUI projection for Synapse Video workflows
 	pkgver = 0.1.0.dev6
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/synapse-linux/synapse-video-gui
 	arch = x86_64
 	license = MIT
@@ -18,7 +18,7 @@ pkgbase = synapse-video-gui
 	depends = synapse-video
 	options = !lto
 	options = !debug
-	source = synapse-video-gui-618ced581a29c57039484416cd2939f17961d9f1.tar.gz::https://codeload.github.com/synapse-linux/synapse-video-gui/tar.gz/618ced581a29c57039484416cd2939f17961d9f1
-	sha256sums = 9d647d4502d2f2100fd292cb9cf39c9005e99d51e27d2cd82ed17ffd991aba5f
+	source = synapse-video-gui-8bcce97ea64a92c9e5d21ba7125bf2119f16aacf.tar.gz::https://codeload.github.com/synapse-linux/synapse-video-gui/tar.gz/8bcce97ea64a92c9e5d21ba7125bf2119f16aacf
+	sha256sums = 02df1deeee32ede3693cda528828cfd6e777d1393da6f14a846bd89b0bead791
 
 pkgname = synapse-video-gui

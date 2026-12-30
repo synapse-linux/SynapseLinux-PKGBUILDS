@@ -3,7 +3,7 @@
 # Immutable public source; package admission/signing remain separate gates.
 pkgname=synapse-workspaces
 pkgver=0.1.0.alpha7
-pkgrel=3
+pkgrel=4
 pkgdesc='C17 four-base workspace topology and guarded navigation'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-workspaces'
@@ -13,9 +13,9 @@ makedepends=('gcc' 'make' 'pkgconf')
 checkdepends=('python' 'bash')
 optdepends=('synapse-hyprland: live compositor projection and navigation' 'synapse-quickshell: graphical workspace overview')
 options=('!lto' '!debug')
-_commit=f7a2a49b7b97cfe48904b6306dacb147632d163d
+_commit=26574df46a51401e38e5f7e82bcc822fd3524176
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$pkgname/tar.gz/$_commit")
-sha256sums=('d97a5550a1542dcbdb678d67469dcc37a1170a835a0962d6f10dd772ae90f75b')
+sha256sums=('c1127793ae3c1efa9bc5431f6a4d8f66eaee036ad62e4b94f9dd026520f4281c')
 
 _args() {
   CORE_ARGS=()

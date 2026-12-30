@@ -1,7 +1,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-video
 pkgver=0.1.0.dev7
-pkgrel=1
+pkgrel=2
 pkgdesc='Provider-neutral CLI and contracts for canonical video projects and deterministic Silence Cut workflows'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-video'
@@ -11,10 +11,10 @@ makedepends=('python' 'python-setuptools')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-video
-_commit=6e8d83a5d00a774f4a4cc4db1e54923b2829e36d
+_commit=8c55d24d7e5b07844ef15ba222ea73d2da6057ba
 _source_date_epoch=1788035241
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('0c6f42489508e1660af2f7e7fad6ba3d0bddc7ff8108d61784336faa0b80c76d')
+sha256sums=('1bcba6a2a15fea8a443bb3715c17eff6a6850e9e2fdc01d86fe819465bd31d63')
 
 build() {
   cd "$_repo-$_commit"

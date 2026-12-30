@@ -1,7 +1,7 @@
 pkgbase = synapse-files
 	pkgdesc = Bounded file manager CLI and TUI with archive, batch-rename, and mount support (Phase 1 CLI+TUI)
 	pkgver = 0.2.0.alpha20
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/synapse-linux/synapse-files
 	arch = x86_64
 	license = MIT
@@ -16,7 +16,7 @@ pkgbase = synapse-files
 	depends = libarchive
 	options = !lto
 	options = !debug
-	source = synapse-files-1ece644f5bf02eececf105d5416f5c2baff4769a.tar.gz::https://codeload.github.com/synapse-linux/synapse-files/tar.gz/1ece644f5bf02eececf105d5416f5c2baff4769a
-	sha256sums = 978c7f4fa83c2b9b6a566d93fc4e31022dfdb9ce6f22d3a762be94fd93a2d989
+	source = synapse-files-42a5f12a71bad290943463ba6345b47925328b4f.tar.gz::https://codeload.github.com/synapse-linux/synapse-files/tar.gz/42a5f12a71bad290943463ba6345b47925328b4f
+	sha256sums = 78a409727fc072f2826b53905f5f92b5c2e8e3049e1b06e2f0a71de0b8823088
 
 pkgname = synapse-files

@@ -1,7 +1,7 @@
 pkgbase = synapse-shortcuts
 	pkgdesc = C17 shortcut catalogue and opaque trusted-action dispatcher
 	pkgver = 0.2.0.alpha4
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/synapse-linux/synapse-shortcuts
 	arch = x86_64
 	license = MIT
@@ -22,7 +22,7 @@ pkgbase = synapse-shortcuts
 	optdepends = playerctl: media actions
 	options = !lto
 	options = !debug
-	source = synapse-shortcuts-65863aa948977c4dad4fe90a2924f1d6f6d96b34.tar.gz::https://codeload.github.com/synapse-linux/synapse-shortcuts/tar.gz/65863aa948977c4dad4fe90a2924f1d6f6d96b34
-	sha256sums = 658cda56a955a966bcc98e4ae9661ac6d7bb8514aa68cff554ad766c472f05b7
+	source = synapse-shortcuts-9942cf7f97d5c7aae1dc5c932dd90f3c531109cd.tar.gz::https://codeload.github.com/synapse-linux/synapse-shortcuts/tar.gz/9942cf7f97d5c7aae1dc5c932dd90f3c531109cd
+	sha256sums = 34224e92b0a6655cb553ad4b5b7825452d8550aee330169adbdc27dd61251a90
 
 pkgname = synapse-shortcuts

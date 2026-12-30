@@ -2,9 +2,9 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 # Immutable public source; package admission/signing remain separate gates.
 pkgname=synapse-surface
-pkgver=0.1.0.alpha6
-pkgrel=2
-pkgdesc='C17 replaceable desktop drawer and layer-shell host'
+pkgver=0.1.0.alpha7
+pkgrel=1
+pkgdesc='C17 replaceable desktop drawer, native Wayland window provider, and layer-shell host'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-surface'
 license=('MIT')
@@ -13,9 +13,9 @@ makedepends=('gcc' 'make' 'pkgconf')
 checkdepends=('python' 'bash')
 optdepends=('herdr-bin: selected replaceable terminal provider' 'synapse-workspaces: workspace overview delegation' 'synapse-hyprland: native layer-shell presentation')
 options=('!lto' '!debug')
-_commit=a2822823b1c2153b36f9326fc8bbadcfe10a1a0c
+_commit=232cdaab4176ace3e8d0b689945a5acfa63d4362
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$pkgname/tar.gz/$_commit")
-sha256sums=('eda8c51fa9e4bd8c5ea2674799b9a324358ae271a026f7be397be5c9aead50e9')
+sha256sums=('295b9614e40da0c1a6294073b3a54e26425810fdceafc82a9a99f145652c879a')
 
 _args() {
   CORE_ARGS=()

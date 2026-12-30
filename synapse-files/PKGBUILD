@@ -2,7 +2,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-files
 pkgver=0.2.0.alpha20
-pkgrel=1
+pkgrel=2
 pkgdesc='Bounded file manager CLI and TUI with archive, batch-rename, and mount support (Phase 1 CLI+TUI)'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-files'
@@ -12,10 +12,10 @@ makedepends=('gcc' 'make' 'pkgconf' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-files
-_commit=1ece644f5bf02eececf105d5416f5c2baff4769a
+_commit=42a5f12a71bad290943463ba6345b47925328b4f
 _source_date_epoch=1798325619
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('978c7f4fa83c2b9b6a566d93fc4e31022dfdb9ce6f22d3a762be94fd93a2d989')
+sha256sums=('78a409727fc072f2826b53905f5f92b5c2e8e3049e1b06e2f0a71de0b8823088')
 
 _baseline_cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

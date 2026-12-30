@@ -1,42 +1,49 @@
+# SPDX-License-Identifier: MIT
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
-pkgname=synapse-monitor
-pkgver=0.4.0.alpha4
-pkgrel=2
+# Public-source development candidate; production promotion is a separate gate.
+pkgbase=synapse-monitor
+pkgname=(synapse-monitor synapse-monitor-gui)
+pkgver=0.5.0.alpha13
+pkgrel=7
 pkgdesc='Bounded read-only system monitor with JSON contracts and native TUI'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-monitor'
 license=('MIT')
-depends=('glibc')
-makedepends=('gcc' 'make')
-checkdepends=('python')
+depends=('glibc>=2.44')
+makedepends=('python' 'gcc>=16.2.1' 'make' 'pkgconf'
+             'qt6-base>=6.11.2' 'qt6-declarative>=6.11.2' 'qt6-tools>=6.11.2')
 options=('!lto' '!debug')
-_repo=synapse-monitor
-_commit=0f2067e13a4371273cbc0af8e544a2944a94918a
-_source_date_epoch=1798325619
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('c493c38ae8dbbe18f8f345e35b2e85054ecbe21acb1101749acbbc594c32b494')
-
-_baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
-_baseline_ldflags='-Wl,-z,relro,-z,now -pie'
+_commit=7901db68acd297a9a5ac1ba15089db98683ed444
+_source_date_epoch=1790056445
+source=("$pkgbase-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$pkgbase/tar.gz/$_commit")
+sha256sums=('42cb1c3e0b3b370fe6a7fa2870a0fdaad42b8dc06fe726e8cfe7c2307e95cace')
+export SOURCE_DATE_EPOCH="$_source_date_epoch"
 
 build() {
-  cd "$_repo-$_commit"
-  make clean
-  SOURCE_DATE_EPOCH="$_source_date_epoch" make all \
-    CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CFLAGS="$_baseline_cflags" \
-    LDFLAGS="$_baseline_ldflags"
+  cd "$srcdir/$pkgbase-$_commit"
+  make BUILD_GUI=0 BUILD_DIR=build-core cli
+  make BUILD_GUI=1 BUILD_DIR=build-gui all
 }
 
 check() {
-  cd "$_repo-$_commit"
-  SOURCE_DATE_EPOCH="$_source_date_epoch" make test \
-    CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CFLAGS="$_baseline_cflags" \
-    LDFLAGS="$_baseline_ldflags"
+  cd "$srcdir/$pkgbase-$_commit"
+  make BUILD_GUI=0 BUILD_DIR=build-core test
+  make BUILD_GUI=1 BUILD_DIR=build-gui test
 }
 
-package() {
-  cd "$_repo-$_commit"
-  SOURCE_DATE_EPOCH="$_source_date_epoch" make DESTDIR="$pkgdir" PREFIX=/usr install
+package_synapse-monitor() {
+  pkgdesc='Read-only system monitor CLI/TUI with versioned JSON contracts'
+  depends=('glibc>=2.44')
+  cd "$srcdir/$pkgbase-$_commit"
+  make BUILD_GUI=0 BUILD_DIR=build-core DESTDIR="$pkgdir" PREFIX=/usr install-cli
+}
+
+package_synapse-monitor-gui() {
+  pkgdesc='Typed Qt graphical presentation for Synapse Monitor'
+  # Conservative tested floors; a coherent full target cohort is still required.
+  # Qt 6.11's Wayland client platform plugin is owned by qt6-base.
+  depends=("synapse-monitor=$pkgver-$pkgrel" 'libgcc>=16.2.1' 'libstdc++>=16.2.1'
+           'qt6-base>=6.11.2' 'qt6-declarative>=6.11.2')
+  cd "$srcdir/$pkgbase-$_commit"
+  make BUILD_GUI=1 BUILD_DIR=build-gui DESTDIR="$pkgdir" PREFIX=/usr install-gui
 }

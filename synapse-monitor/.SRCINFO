@@ -1,17 +1,31 @@
 pkgbase = synapse-monitor
 	pkgdesc = Bounded read-only system monitor with JSON contracts and native TUI
-	pkgver = 0.4.0.alpha4
-	pkgrel = 2
+	pkgver = 0.5.0.alpha13
+	pkgrel = 7
 	url = https://github.com/synapse-linux/synapse-monitor
 	arch = x86_64
 	license = MIT
-	checkdepends = python
-	makedepends = gcc
+	makedepends = python
+	makedepends = gcc>=16.2.1
 	makedepends = make
-	depends = glibc
+	makedepends = pkgconf
+	makedepends = qt6-base>=6.11.2
+	makedepends = qt6-declarative>=6.11.2
+	makedepends = qt6-tools>=6.11.2
+	depends = glibc>=2.44
 	options = !lto
 	options = !debug
-	source = synapse-monitor-0f2067e13a4371273cbc0af8e544a2944a94918a.tar.gz::https://codeload.github.com/synapse-linux/synapse-monitor/tar.gz/0f2067e13a4371273cbc0af8e544a2944a94918a
-	sha256sums = c493c38ae8dbbe18f8f345e35b2e85054ecbe21acb1101749acbbc594c32b494
+	source = synapse-monitor-7901db68acd297a9a5ac1ba15089db98683ed444.tar.gz::https://codeload.github.com/synapse-linux/synapse-monitor/tar.gz/7901db68acd297a9a5ac1ba15089db98683ed444
+	sha256sums = 42cb1c3e0b3b370fe6a7fa2870a0fdaad42b8dc06fe726e8cfe7c2307e95cace
 
 pkgname = synapse-monitor
+	pkgdesc = Read-only system monitor CLI/TUI with versioned JSON contracts
+	depends = glibc>=2.44
+
+pkgname = synapse-monitor-gui
+	pkgdesc = Typed Qt graphical presentation for Synapse Monitor
+	depends = synapse-monitor=0.5.0.alpha13-7
+	depends = libgcc>=16.2.1
+	depends = libstdc++>=16.2.1
+	depends = qt6-base>=6.11.2
+	depends = qt6-declarative>=6.11.2

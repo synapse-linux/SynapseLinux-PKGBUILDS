@@ -3,7 +3,7 @@
 # Immutable public source; package admission/signing remain separate gates.
 pkgname=synapse-background
 pkgver=0.1.0.alpha2
-pkgrel=3
+pkgrel=4
 pkgdesc='Bounded C17 static wallpaper provider for Wayland'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-background'
@@ -13,9 +13,9 @@ makedepends=('gcc' 'make' 'pkgconf')
 checkdepends=('python' 'bash')
 optdepends=()
 options=('!lto' '!debug')
-_commit=e9c27cbaad521ae7fe24e8ed89ac77d4dfdb0887
+_commit=38d2e3b8066d6f0ac5bf65c1f32a5c757d9a95a8
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$pkgname/tar.gz/$_commit")
-sha256sums=('74b15974ee1e6cbf7a9d09e4ed6c1a82b6bb3bc79b990428042bfb50ee0868c8')
+sha256sums=('7e76f6366d286e24648132cd1a127e13b423f670647179816f58c33d0588e8d0')
 
 _args() {
   CORE_ARGS=()

@@ -25,7 +25,7 @@ pkgbase = synapse-settings
 	optdepends = nftables: Phase 2 kernel cgroupv2 kill-switch via synapse-session-net-helper
 	options = !lto
 	options = !debug
-	source = synapse-settings-8d7eef70838f290742b1899ddf39e4619bc0df41.tar.gz::https://codeload.github.com/synapse-linux/synapse-settings/tar.gz/8d7eef70838f290742b1899ddf39e4619bc0df41
-	sha256sums = 74f6df0ff1f737eebbd89cc827dd36104399269a5c8e3ff31b59c99fd76f7704
+	source = synapse-settings-e45d66718780c7f5082cf68f14bd54508cde9a07.tar.gz::https://codeload.github.com/synapse-linux/synapse-settings/tar.gz/e45d66718780c7f5082cf68f14bd54508cde9a07
+	sha256sums = 9507908af3aa4870dd56d49defe09b37102677744829378cf6bce3db6111d041
 
 pkgname = synapse-settings

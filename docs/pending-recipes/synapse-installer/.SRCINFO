@@ -21,7 +21,7 @@ pkgbase = synapse-installer
 	depends = qt6-quickcontrols2
 	options = !lto
 	options = !debug
-	source = synapse-installer-5599ef33d1c386c3236d4f7917af779862af5f42.tar.gz::https://codeload.github.com/synapse-linux/synapse-installer/tar.gz/5599ef33d1c386c3236d4f7917af779862af5f42
-	sha256sums = dafbf03516bc72f0c3f01751faf0a5dbef56157c1c94186dd728ae70a3977985
+	source = synapse-installer-a4e5a87c1f0daaff590f26f112f5a614b3a952da.tar.gz::https://codeload.github.com/synapse-linux/synapse-installer/tar.gz/a4e5a87c1f0daaff590f26f112f5a614b3a952da
+	sha256sums = c015b325e9920868485e6a64dd7da328d0e76a5b9ef2b7cf59f83e93ad3ea5b9
 
 pkgname = synapse-installer

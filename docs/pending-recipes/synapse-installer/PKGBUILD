@@ -12,11 +12,11 @@ makedepends=('gcc' 'make' 'pkgconf' 'qt6-base' 'qt6-declarative' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-installer
-_commit=5599ef33d1c386c3236d4f7917af779862af5f42
+_commit=a4e5a87c1f0daaff590f26f112f5a614b3a952da
 _source_date_epoch=1798649679
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-installer develop is pushed to GitHub.
-sha256sums=('dafbf03516bc72f0c3f01751faf0a5dbef56157c1c94186dd728ae70a3977985')
+sha256sums=('c015b325e9920868485e6a64dd7da328d0e76a5b9ef2b7cf59f83e93ad3ea5b9')
 
 _baseline_cflags='-O2 -g -march=x86-64 -mtune=generic'
 _baseline_cxxflags='-O2 -g -march=x86-64 -mtune=generic'

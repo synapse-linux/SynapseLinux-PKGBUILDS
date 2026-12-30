@@ -41,12 +41,8 @@ portability policy.
   - `ec-su_axb35-dkms` `0.0.f62c2c2-1` (upstream `cmetz/ec-su_axb35-linux`,
     `GPL-2.0-only`, compile-verified against `6.18.60-2-cachyos-lts` and
     `7.3.5-1-cachyos` headers with LLVM/Clang BTF).
-- **3 pending recipes under `docs/pending-recipes/` (outside `packages.order`):**
-  `synapse-os-tools` (`K0/K1`, `B3`, `B4`, `B6`, `B0`), `synapse-ai-manager` (`B7`),
-  and `synapse-download-manager` (`B8`). All three pass full local `git archive`
-  `build()`, `check()`, and `package()` verification and await only creation/push
-  of their canonical GitHub repositories to pin exact `codeload.github.com`
-  SHA-256 digests.
+- **8 staged recipes under `docs/pending-recipes/` (outside `packages.order`, awaiting GitHub push for `codeload.github.com` SHA-256 pinning):**
+  `synapse-os-tools` (`develop@47b2749`), `synapse-installer` (`develop@c52d300`, `release/v2` + Qt6 GUI + A5 `plugin.json`), `synapse-files-phase2` (`synapse-files` + `synapse-files-gui`, `develop@42a5f12` + `semantic-icons` `main@1f7a6a7` scoped MIT v2), `synapse-surface` (`develop@232cdaab`, `0.1.0.alpha7`), `synapse-settings` (`develop@8d7eef7`, Dual-WLAN + `S1–S4`), `libsynapse-mdns` (`develop@7c76d11`, API 1.1 continuous-watch), `synapse-ai-manager` (`develop@cfb2756`), and `synapse-download-manager` (`develop@7df4ad7`), plus the full 29-repository consolidated `develop` pin matrix in [`docs/pending-recipes/README.md`](docs/pending-recipes/README.md).
 
 ## Still separate
 

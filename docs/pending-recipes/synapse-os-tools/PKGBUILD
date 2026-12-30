@@ -18,8 +18,8 @@ conflicts=('synapse-layers')
 provides=('synapse-layers')
 options=('!lto' '!debug')
 _repo=synapse-os
-_commit=1910814cb4ed75531493865738047d4eddb3cbe9
-_source_date_epoch=1798332660
+_commit=47b2749bd6cfa381a59711a58a11d3cedbfff141
+_source_date_epoch=1798629263
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-os is pushed to GitHub.
 sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')
@@ -33,6 +33,10 @@ check() {
   cd "$_repo-$_commit"
   SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-keyring-a4.py
   SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-b3-env.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-dual-wlan.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-oci-layers.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-kernel-layers.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-hardware-compositions.py
   SOURCE_DATE_EPOCH="$_source_date_epoch" make -C src/scheduler BUILD_DIR="$PWD/build/scheduler" test
   SOURCE_DATE_EPOCH="$_source_date_epoch" make -C src/sandbox BUILD_DIR="$PWD/build/sandbox" test
   SOURCE_DATE_EPOCH="$_source_date_epoch" make -C src/vm BUILD_DIR="$PWD/build/vm" test

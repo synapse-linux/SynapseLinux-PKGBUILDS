@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
+pkgname=libsynapse-mdns
+pkgver=0.1.0.alpha2
+pkgrel=1
+pkgdesc='Shared API/ABI 1.1 mDNS SDK over Avahi with continuous watch lifecycle'
+arch=('x86_64')
+url='https://github.com/synapse-linux/libsynapse-mdns'
+license=('MIT')
+depends=('avahi>=0.8')
+makedepends=('avahi' 'pkgconf')
+options=('staticlibs' '!lto' '!debug')
+_repo=libsynapse-mdns
+_commit=7c76d119cbbd29de52e2c388c50f58dac4918991
+_source_date_epoch=1798629263
+_baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong'
+_baseline_ldflags='-Wl,-z,relro,-z,now'
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
+sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')
+
+_build_flags() {
+  local source_root="$srcdir/$_repo-$_commit"
+  printf '%s' "$_baseline_cflags -ffile-prefix-map=$source_root=. -fdebug-prefix-map=$source_root=. -fmacro-prefix-map=$source_root=."
+}
+
+build() {
+  cd "$srcdir/$_repo-$_commit"
+  make -rR clean
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make -rR all \
+    CPPFLAGS='-D_FORTIFY_SOURCE=3' \
+    CFLAGS="$(_build_flags)" \
+    LDFLAGS="$_baseline_ldflags"
+}
+
+check() {
+  cd "$srcdir/$_repo-$_commit"
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make -rR test \
+    CPPFLAGS='-D_FORTIFY_SOURCE=3' \
+    CFLAGS="$(_build_flags)" \
+    LDFLAGS="$_baseline_ldflags"
+}
+
+package() {
+  cd "$srcdir/$_repo-$_commit"
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make -rR \
+    DESTDIR="$pkgdir" PREFIX=/usr LIBDIR=/usr/lib INCLUDEDIR=/usr/include \
+    DATADIR=/usr/share PKGCONFIGDIR=/usr/lib/pkgconfig \
+    CPPFLAGS='-D_FORTIFY_SOURCE=3' \
+    CFLAGS="$(_build_flags)" \
+    LDFLAGS="$_baseline_ldflags" install
+}

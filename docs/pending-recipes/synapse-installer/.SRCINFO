@@ -1,0 +1,27 @@
+pkgbase = synapse-installer
+	pkgdesc = Signed Ed25519 OCI/Btrfs installer core (release/v1+v2) and unified Qt6/QML graphical installer
+	pkgver = 0.1.0.alpha2
+	pkgrel = 2
+	url = https://github.com/synapse-linux/synapse-installer
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	makedepends = qt6-base
+	makedepends = qt6-declarative
+	makedepends = python
+	depends = glibc
+	depends = gcc-libs
+	depends = json-c
+	depends = openssl
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-quickcontrols2
+	options = !lto
+	options = !debug
+	source = synapse-installer-2d305f37cd563f758edd37b1312b1b516d9812ca.tar.gz::https://codeload.github.com/synapse-linux/synapse-installer/tar.gz/2d305f37cd563f758edd37b1312b1b516d9812ca
+	sha256sums = 559903ef967c092f3e1b9b552e6eb48c523b631a43d3e176d1b392955bd965e2
+
+pkgname = synapse-installer

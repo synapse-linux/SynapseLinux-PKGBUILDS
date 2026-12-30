@@ -2,7 +2,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-installer
 pkgver=0.1.0.alpha2
-pkgrel=1
+pkgrel=2
 pkgdesc='Signed Ed25519 OCI/Btrfs installer core (release/v1+v2) and unified Qt6/QML graphical installer'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-installer'
@@ -12,11 +12,11 @@ makedepends=('gcc' 'make' 'pkgconf' 'qt6-base' 'qt6-declarative' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-installer
-_commit=c52d300b828df680ea37b806af70fded1531ae1c
-_source_date_epoch=1798629263
+_commit=2d305f37cd563f758edd37b1312b1b516d9812ca
+_source_date_epoch=1798647585
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-installer develop is pushed to GitHub.
-sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')
+sha256sums=('559903ef967c092f3e1b9b552e6eb48c523b631a43d3e176d1b392955bd965e2')
 
 _baseline_cflags='-O2 -g -march=x86-64 -mtune=generic'
 _baseline_cxxflags='-O2 -g -march=x86-64 -mtune=generic'
@@ -43,7 +43,7 @@ package() {
   install -D -m 0755 build/synapse-installer "$pkgdir/usr/bin/synapse-installer"
   install -D -m 0755 build/gui/synapse-installer-gui "$pkgdir/usr/bin/synapse-installer-gui"
   install -D -m 0644 gui/synapse-installer.plugin.json \
-    "$pkgdir/usr/share/synapse/plugins/synapse-installer/plugin.json"
+    "$pkgdir/usr/share/synapse/plugins/org.synapse.installer/plugin.json"
   install -D -m 0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -D -m 0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }

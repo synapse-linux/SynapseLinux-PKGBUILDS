@@ -1,0 +1,22 @@
+pkgbase = synapse-theme
+	pkgdesc = Declarative C11 theme and global typography authority for Synapse Linux
+	pkgver = 0.1.0.alpha2
+	pkgrel = 1
+	url = https://github.com/synapse-linux/synapse-theme
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	checkdepends = bash
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	depends = glibc
+	depends = libsynapse-core
+	optdepends = hyprland: reload validated border colors
+	optdepends = foot: consume generated terminal palette
+	options = !lto
+	options = !debug
+	source = synapse-theme-d2c4e615f11d0c283f2686a09f38a45e9b301c47.tar.gz::https://codeload.github.com/synapse-linux/synapse-theme/tar.gz/d2c4e615f11d0c283f2686a09f38a45e9b301c47
+	sha256sums = 32538b4cd11957addc510fa9cb6021d226fa6956d20af7015ad20bde7e3e2b76
+
+pkgname = synapse-theme

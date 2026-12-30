@@ -2,7 +2,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-continuity
 pkgver=0.1.0.alpha1
-pkgrel=1
+pkgrel=2
 pkgdesc='Synapse Continuity broker, encrypted peer transport, and non-activating Qt6 Touch Auxiliary Surface'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-continuity'
@@ -12,10 +12,10 @@ makedepends=('gcc' 'make' 'pkgconf' 'wayland' 'qt6-tools' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-continuity
-_commit=3bb423940e83dee4346b4e8cfd05789786068dd2
-_source_date_epoch=1798324307
+_commit=47def491d93e0802975eb78004c699694d429d54
+_source_date_epoch=1798636691
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('44496dd31951dfbf68281940e2cd84fd159e5f3b47f013c60923b79b15bd926d')
+sha256sums=('601c0818b1d71d5d6e28b2adb73a1e772a79ec836545975eb57befaf35421423')
 
 _baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

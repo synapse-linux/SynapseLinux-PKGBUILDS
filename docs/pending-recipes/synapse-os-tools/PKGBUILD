@@ -7,22 +7,23 @@ pkgdesc='Synapse OS first-party scheduler, isolation (B3/B4/B6), OCI layer inter
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-os'
 license=('MIT')
-depends=('glibc' 'json-c' 'openssl' 'python' 'bash' 'util-linux')
+depends=('glibc' 'json-c' 'openssl' 'python' 'bash' 'util-linux' 'libei' 'wayland' 'systemd-libs' 'libxkbcommon')
 optdepends=(
   'qemu-system-x86: launch QEMU/KVM guests planned by synapse-vm'
   'scx-scheds: BPF sched_ext schedulers controlled by synapse-scheduler'
 )
-makedepends=('gcc' 'make' 'pkgconf')
+makedepends=('gcc' 'make' 'pkgconf' 'wayland-protocols')
 checkdepends=('python' 'bash')
 conflicts=('synapse-layers')
 provides=('synapse-layers')
+replaces=('synapse-layers')
 options=('!lto' '!debug')
 _repo=synapse-os
-_commit=7e2000c60ed37d7d142de4cadc651bd99230a478
-_source_date_epoch=1798629263
+_commit=76c5776efc8e0dc6af3252747d184f631340510a
+_source_date_epoch=1798648648
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-os is pushed to GitHub.
-sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')
+sha256sums=('9bc40f41ff42119d1d30932d3446790f0effdcdc4f97c3c92db4c14513d83d83')
 
 build() {
   cd "$_repo-$_commit"
@@ -35,6 +36,7 @@ check() {
   SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-b3-env.py
   SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-dual-wlan.py
   SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-oci-layers.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-layer-reproducibility.py
   SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-kernel-layers.py
   SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-hardware-compositions.py
   SOURCE_DATE_EPOCH="$_source_date_epoch" make -C src/scheduler BUILD_DIR="$PWD/build/scheduler" test

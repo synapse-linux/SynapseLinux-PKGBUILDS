@@ -1,0 +1,19 @@
+pkgbase = synapse-ai-manager
+	pkgdesc = Deterministic C17 local AI engine manager with YAML adapters, VRAM admission, and loopback guard
+	pkgver = 0.1.0.alpha1
+	pkgrel = 1
+	url = https://github.com/synapse-linux/synapse-ai-manager
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	depends = glibc
+	depends = json-c
+	options = !lto
+	options = !debug
+	source = synapse-ai-manager-cfb275670ecaebfc5af04d683fe6bb203b7562bd.tar.gz::https://codeload.github.com/synapse-linux/synapse-ai-manager/tar.gz/cfb275670ecaebfc5af04d683fe6bb203b7562bd
+	sha256sums = 0b6dc4b3ca0df21b367f9b81211f6b57aefb85bb87183531e8a708be9574f2a9
+
+pkgname = synapse-ai-manager

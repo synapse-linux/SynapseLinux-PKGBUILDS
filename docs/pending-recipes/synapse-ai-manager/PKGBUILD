@@ -16,7 +16,7 @@ _commit=cfb275670ecaebfc5af04d683fe6bb203b7562bd
 _source_date_epoch=1798327805
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-ai-manager is pushed to GitHub.
-sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')
+sha256sums=('0b6dc4b3ca0df21b367f9b81211f6b57aefb85bb87183531e8a708be9574f2a9')
 
 build() {
   cd "$_repo-$_commit"

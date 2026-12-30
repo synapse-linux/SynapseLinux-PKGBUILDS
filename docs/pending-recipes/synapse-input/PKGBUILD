@@ -16,7 +16,7 @@ _repo=synapse-input
 _commit=7636d1760d8b7541e24c1c076db37ab118fa2489
 _source_date_epoch=1798629263
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')
+sha256sums=('12c5dc37d1a4447ca31d9709f95df6bb10b2975c6d855fe23fb0ccdaf0743dde')
 
 _baseline_cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

@@ -17,7 +17,7 @@ _repo=synapse-greeter
 _commit=1ce032c391b045825c077b1f4868608968f09ddb
 _source_date_epoch=1798629263
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')
+sha256sums=('e06ef58f1947f42987450302442a0c02c74c68cc95c898bb4707c4fb652e7712')
 
 _make() {
   local core=()

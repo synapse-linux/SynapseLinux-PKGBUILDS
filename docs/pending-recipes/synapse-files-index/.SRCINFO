@@ -1,0 +1,21 @@
+pkgbase = synapse-files-index
+	pkgdesc = First-party C17 SQLite metadata index provider for Synapse Files
+	pkgver = 0.1.0.alpha1
+	pkgrel = 1
+	url = https://github.com/synapse-linux/synapse-files-index
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	checkdepends = bash
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	depends = glibc
+	depends = libsynapse-core
+	depends = sqlite
+	options = !lto
+	options = !debug
+	source = synapse-files-index-89d8301d7550bacf0be0415cd3dc56d9740f2b92.tar.gz::https://codeload.github.com/synapse-linux/synapse-files-index/tar.gz/89d8301d7550bacf0be0415cd3dc56d9740f2b92
+	sha256sums = af37958880cfb5de0e2a304c031e4c988d5637e26b389d1b86e43d351f0e8634
+
+pkgname = synapse-files-index

@@ -19,7 +19,7 @@ _repo=synapse-theme
 _commit=d2c4e615f11d0c283f2686a09f38a45e9b301c47
 _source_date_epoch=1798629263
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')
+sha256sums=('32538b4cd11957addc510fa9cb6021d226fa6956d20af7015ad20bde7e3e2b76')
 
 _baseline_cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

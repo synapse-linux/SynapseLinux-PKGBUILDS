@@ -17,7 +17,7 @@ _repo=synapse-memory
 _commit=ee178ecb9d3fd2df23e0069c2e47742e59fda52e
 _source_date_epoch=1798629263
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')
+sha256sums=('c49b0618580367dd17c9967d07576aa53766917ac71a10e2225a982ff5d23704')
 
 _baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

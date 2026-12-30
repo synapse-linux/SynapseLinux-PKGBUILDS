@@ -21,8 +21,8 @@ source=(
 )
 # Replace with exact codeload.github.com SHA-256 digests once synapse-files develop and semantic-icons main are pushed.
 sha256sums=(
-  'fc28e50469103f1aa695999f756173ca50b29eb6c7901f23210615d233217c42'
-  'PENDING_GITHUB_REPO_AND_PUSH'
+  '78a409727fc072f2826b53905f5f92b5c2e8e3049e1b06e2f0a71de0b8823088'
+  'd3dffb3993f2caf3252933500c754a2e2c335b52395660ebe1c0ebf05ef796ad'
 )
 
 _baseline_cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'

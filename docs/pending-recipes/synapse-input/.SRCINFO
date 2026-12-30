@@ -1,0 +1,21 @@
+pkgbase = synapse-input
+	pkgdesc = Guarded CLI-first C11 input profile authority for Synapse Linux
+	pkgver = 0.1.0.alpha1
+	pkgrel = 2
+	url = https://github.com/synapse-linux/synapse-input
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	checkdepends = bash
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	depends = glibc
+	depends = libsynapse-core
+	optdepends = hyprland: validate and apply the current compositor profile
+	options = !lto
+	options = !debug
+	source = synapse-input-7636d1760d8b7541e24c1c076db37ab118fa2489.tar.gz::https://codeload.github.com/synapse-linux/synapse-input/tar.gz/7636d1760d8b7541e24c1c076db37ab118fa2489
+	sha256sums = 12c5dc37d1a4447ca31d9709f95df6bb10b2975c6d855fe23fb0ccdaf0743dde
+
+pkgname = synapse-input

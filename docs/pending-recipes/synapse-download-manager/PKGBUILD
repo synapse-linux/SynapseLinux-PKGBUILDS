@@ -16,7 +16,7 @@ makedepends=('gcc' 'make' 'pkgconf')
 checkdepends=('curl')
 options=('!lto' '!debug')
 _repo=synapse-download-manager
-_commit=7df4ad73345c2b849610f37a6887362b8b09c694
+_commit=ab18ea18212df9ec55cc85ceeee7b2b56f0258a2
 _source_date_epoch=1798326638
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-download-manager is pushed to GitHub.

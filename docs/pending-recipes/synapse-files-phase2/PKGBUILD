@@ -12,8 +12,8 @@ checkdepends=('python' 'qt6-base' 'qt6-declarative')
 options=('!lto' '!debug')
 _repo=synapse-files
 _commit=42a5f12a71bad290943463ba6345b47925328b4f
-_icons_repo=semantic-icons
-_icons_commit=1f7a6a7fc1a427580d464bb8f4fbc59bb60e2c6e
+_icons_repo=synapse-semantic-icons-v2
+_icons_commit=94d63032d247aca6737ad1a2296b24c0677d6ca2
 _source_date_epoch=1798629263
 source=(
   "$pkgbase-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit"
@@ -21,7 +21,7 @@ source=(
 )
 # Replace with exact codeload.github.com SHA-256 digests once synapse-files develop and semantic-icons main are pushed.
 sha256sums=(
-  'PENDING_GITHUB_REPO_AND_PUSH'
+  'fc28e50469103f1aa695999f756173ca50b29eb6c7901f23210615d233217c42'
   'PENDING_GITHUB_REPO_AND_PUSH'
 )
 

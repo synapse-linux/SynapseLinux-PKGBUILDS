@@ -24,7 +24,7 @@ sha256sums=('74f6df0ff1f737eebbd89cc827dd36104399269a5c8e3ff31b59c99fd76f7704')
 
 _baseline_cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_cxxflags='-O2 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC -march=x86-64 -mtune=generic'
-_baseline_ldflags='-Wl,-z,relro,-z,now -pie'
+_baseline_ldflags='-Wl,-z,relro,-z,now'
 
 _core_args() {
   CORE_ARGS=()

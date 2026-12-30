@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
+pkgname=synapse-greeter
+pkgver=0.1.0.alpha2
+pkgrel=1
+pkgdesc='First-party greetd C17 IPC authority and unprivileged Wayland Qt6/QML graphical login greeter'
+arch=('x86_64')
+url='https://github.com/synapse-linux/synapse-greeter'
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'greetd' 'libsynapse-core' 'json-c' 'qt6-base' 'qt6-declarative' 'qt6-quickcontrols2' 'dbus' 'hyprland' 'systemd')
+makedepends=('gcc' 'make' 'pkgconf' 'qt6-tools' 'python')
+checkdepends=('python' 'qt6-base' 'qt6-declarative')
+provides=('greetd-greeter')
+backup=('etc/greetd/synapse-hyprland.conf' 'etc/greetd/synapse-hyprland.lua')
+options=('!lto' '!debug')
+_repo=synapse-greeter
+_commit=1ce032c391b045825c077b1f4868608968f09ddb
+_source_date_epoch=1798629263
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
+sha256sums=('PENDING_GITHUB_REPO_AND_PUSH')
+
+_make() {
+  local core=()
+  [[ -z ${SYNAPSE_CORE_ROOT:-} ]] || core=(CORE_ROOT="$SYNAPSE_CORE_ROOT")
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make "${core[@]}" \
+    CPPFLAGS='-D_FORTIFY_SOURCE=3' \
+    CFLAGS='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic' \
+    CXXFLAGS='-O2 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC -march=x86-64 -mtune=generic' \
+    LDFLAGS='-Wl,-z,relro,-z,now -pie' "$@"
+}
+
+build() {
+  cd "$_repo-$_commit"
+  _make clean
+  _make all
+}
+
+check() {
+  cd "$_repo-$_commit"
+  unset GREETD_SOCK DISPLAY WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS DBUS_SYSTEM_BUS_ADDRESS
+  LC_ALL=C.UTF-8 LANG=C.UTF-8 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
+    QML_DISABLE_DISK_CACHE=1 _make test
+}
+
+package() {
+  cd "$_repo-$_commit"
+  _make DESTDIR="$pkgdir" PREFIX=/usr SYSCONFDIR=/etc install
+}

@@ -3,7 +3,7 @@
 # Immutable public source; package admission/signing remain separate gates.
 pkgname=synapse-shortcuts
 pkgver=0.2.0.alpha4
-pkgrel=5
+pkgrel=6
 pkgdesc='C17 shortcut catalogue and opaque trusted-action dispatcher'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-shortcuts'
@@ -13,9 +13,9 @@ makedepends=('gcc' 'make' 'pkgconf')
 checkdepends=('python' 'bash')
 optdepends=('synapse-hyprland: compositor actions' 'synapse-quickshell: presentation actions' 'synapse-workspaces: topology actions' 'synapse-files: file manager action' 'foot: terminal actions' 'brightnessctl: backlight actions' 'wireplumber: audio actions' 'playerctl: media actions')
 options=('!lto' '!debug')
-_commit=9942cf7f97d5c7aae1dc5c932dd90f3c531109cd
+_commit=3c4fa8212661fb74767646e08a3426f033b9765d
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$pkgname/tar.gz/$_commit")
-sha256sums=('34224e92b0a6655cb553ad4b5b7825452d8550aee330169adbdc27dd61251a90')
+sha256sums=('7d97f79a77711e631111fdd59423402ed65e9bc7b4f388367356dbce573a211c')
 
 _args() {
   CORE_ARGS=()

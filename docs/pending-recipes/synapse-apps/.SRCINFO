@@ -1,0 +1,22 @@
+pkgbase = synapse-apps
+	pkgdesc = Bounded CLI-first C11 XDG application catalogue and safe desktop-ID launcher
+	pkgver = 0.1.0.alpha1
+	pkgrel = 2
+	url = https://github.com/synapse-linux/synapse-apps
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	checkdepends = bash
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	depends = glibc
+	depends = libsynapse-core
+	depends = gtk3
+	optdepends = uwsm: Wayland-aware application launch wrapper
+	options = !lto
+	options = !debug
+	source = synapse-apps-14219ca40bb003935daffd08ebd9411240d9d77d.tar.gz::https://codeload.github.com/synapse-linux/synapse-apps/tar.gz/14219ca40bb003935daffd08ebd9411240d9d77d
+	sha256sums = 5f7173fa65dd6c0a8efd3a68e93ddc02a8f74b653ea38758b809b939f64b045e
+
+pkgname = synapse-apps

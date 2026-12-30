@@ -1,0 +1,14 @@
+pkgbase = ec-su_axb35-dkms
+	pkgdesc = DKMS Linux kernel module (ec_su_axb35) for Sixunited AXB35-02 / Bosgame M5 embedded controller
+	pkgver = 0.0.f62c2c2
+	pkgrel = 1
+	url = https://github.com/cmetz/ec-su_axb35-linux
+	arch = any
+	license = GPL-2.0-only
+	depends = dkms
+	source = ec-su_axb35-linux-f62c2c228959a08683273a26ef3afd8991e69f6d.tar.gz::https://codeload.github.com/cmetz/ec-su_axb35-linux/tar.gz/f62c2c228959a08683273a26ef3afd8991e69f6d
+	source = dkms.conf
+	sha256sums = 259dff7747c6fa5abd9fc4e15db12f791321cfe83dc4c8cb79ec03ce465050b5
+	sha256sums = a6a4a9c93ded47524fe8ce202b968b7f23ff06919ad4672dd523e9363127d66b
+
+pkgname = ec-su_axb35-dkms

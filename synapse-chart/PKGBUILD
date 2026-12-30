@@ -1,7 +1,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-chart
 pkgver=0.1.0.alpha1
-pkgrel=4
+pkgrel=5
 pkgdesc='Bounded C4 and Knowledge graph compiler with native terminal viewer'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-chart'
@@ -13,10 +13,10 @@ optdepends=('foot: desktop native TUI launch'
             'firefox: optional graphical interactive HTML viewing')
 options=('!lto' '!debug')
 _repo=synapse-chart
-_commit=2389a71a5530df966d9cdd871658d878a148fe21
+_commit=71fb1a0cb9b927524f7d6a2437b7e35e20f9db8f
 _source_date_epoch=1788035241
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('13524eeedd25445aa38ad705adaee8097ee8d92a81b1327c4831130d58120299')
+sha256sums=('91bf36089f8f307c46bacf0b08661aeb5264678e1de30e70cebd67ee794203e5')
 
 _baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

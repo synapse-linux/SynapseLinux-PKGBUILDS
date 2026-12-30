@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
+# Packaging recipe is MIT; upstream kernel module source retains GPL-2.0-only.
+pkgname=ec-su_axb35-dkms
+pkgver=0.0.f62c2c2
+pkgrel=1
+pkgdesc='DKMS Linux kernel module (ec_su_axb35) for Sixunited AXB35-02 / Bosgame M5 embedded controller'
+arch=('any')
+url='https://github.com/cmetz/ec-su_axb35-linux'
+license=('GPL-2.0-only')
+depends=('dkms')
+_repo=ec-su_axb35-linux
+_commit=f62c2c228959a08683273a26ef3afd8991e69f6d
+source=(
+  "$_repo-$_commit.tar.gz::https://codeload.github.com/cmetz/$_repo/tar.gz/$_commit"
+  'dkms.conf'
+)
+sha256sums=(
+  '259dff7747c6fa5abd9fc4e15db12f791321cfe83dc4c8cb79ec03ce465050b5'
+  'a6a4a9c93ded47524fe8ce202b968b7f23ff06919ad4672dd523e9363127d66b'
+)
+
+check() {
+  cd "$_repo-$_commit"
+  test -f Kbuild
+  test -f src/ec_su_axb35.c
+  test -f LICENSE
+  grep -Fq 'MODULE_LICENSE("GPL")' src/ec_su_axb35.c
+  bash -n "$srcdir/dkms.conf"
+}
+
+package() {
+  local dkms_dir="$pkgdir/usr/src/ec-su_axb35-$pkgver"
+  cd "$_repo-$_commit"
+  install -D -m 0644 Kbuild "$dkms_dir/Kbuild"
+  install -D -m 0644 src/ec_su_axb35.c "$dkms_dir/src/ec_su_axb35.c"
+  sed "s/@PKGVER@/$pkgver/g" "$srcdir/dkms.conf" > "$srcdir/dkms.conf.rendered"
+  install -D -m 0644 "$srcdir/dkms.conf.rendered" "$dkms_dir/dkms.conf"
+  install -D -m 0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

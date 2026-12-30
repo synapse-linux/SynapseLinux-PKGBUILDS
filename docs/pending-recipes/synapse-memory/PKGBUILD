@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
+pkgname=synapse-memory
+pkgver=0.1.0.alpha3
+pkgrel=2
+pkgdesc='Read-only C17 PSS and GPU VRAM/GTT memory observability tools (synapse-free, synapse-top)'
+arch=('x86_64')
+url='https://github.com/synapse-linux/synapse-memory'
+license=('MIT')
+depends=('glibc' 'libsynapse-core' 'coreutils' 'gawk')
+makedepends=('gcc' 'make' 'pkgconf')
+checkdepends=('python' 'bash')
+optdepends=('prometheus-node-exporter: expose scheduled textfile metrics')
+backup=('etc/conf.d/synapse-memory-prometheus')
+options=('!lto' '!debug')
+_repo=synapse-memory
+_commit=ee178ecb9d3fd2df23e0069c2e47742e59fda52e
+_source_date_epoch=1798629263
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
+sha256sums=('c49b0618580367dd17c9967d07576aa53766917ac71a10e2225a982ff5d23704')
+
+_baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
+_baseline_ldflags='-Wl,-z,relro,-z,now -pie'
+
+_core_args() {
+  CORE_ARGS=()
+  [[ -z ${SYNAPSE_CORE_ROOT:-} ]] || CORE_ARGS+=(CORE_ROOT="$SYNAPSE_CORE_ROOT")
+}
+
+build() {
+  cd "$_repo-$_commit"
+  _core_args
+  make clean "${CORE_ARGS[@]}"
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make all "${CORE_ARGS[@]}" \
+    CPPFLAGS='-D_FORTIFY_SOURCE=3' CFLAGS="$_baseline_cflags" LDFLAGS="$_baseline_ldflags"
+}
+
+check() {
+  cd "$_repo-$_commit"
+  _core_args
+  LANG=C.UTF-8 LC_ALL=C.UTF-8 SOURCE_DATE_EPOCH="$_source_date_epoch" make test "${CORE_ARGS[@]}"
+}
+
+package() {
+  cd "$_repo-$_commit"
+  _core_args
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make DESTDIR="$pkgdir" PREFIX=/usr SYSCONFDIR=/etc install "${CORE_ARGS[@]}"
+}

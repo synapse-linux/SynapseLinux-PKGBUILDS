@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
+pkgname=synapse-download-manager
+pkgver=0.4.0.alpha1
+pkgrel=1
+pkgdesc='Deterministic, offline-first C17 model download and drive-synchronization engine (sdm)'
+arch=('x86_64')
+url='https://github.com/synapse-linux/synapse-download-manager'
+license=('MIT')
+depends=('glibc' 'libsynapse-core' 'openssl' 'curl')
+optdepends=(
+  'tmux: rejoinable live worker sessions (sdm attach)'
+  'udisks2: explicit unprivileged removable-drive mounting (sdm mount)'
+)
+makedepends=('gcc' 'make' 'pkgconf')
+checkdepends=('curl')
+options=('!lto' '!debug')
+_repo=synapse-download-manager
+_commit=9bb995cc060c26949578036454bee583f91a7d34
+_source_date_epoch=1798652739
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
+# Replace with exact codeload.github.com SHA-256 once synapse-download-manager is pushed to GitHub.
+sha256sums=('b33ed8e251fb9b3545e8bbdcd6d64da75a4b2b74d4b78f2d0ac58810dd534ed3')
+
+_baseline_cflags='-O2 -g -std=c17 -pthread -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
+_baseline_ldflags='-Wl,-z,relro,-z,now -pthread -pie'
+
+_core_args() {
+  CORE_ARGS=()
+  [[ -z ${SYNAPSE_CORE_ROOT:-} ]] || CORE_ARGS+=(CORE_ROOT="$SYNAPSE_CORE_ROOT")
+}
+
+build() {
+  cd "$_repo-$_commit"
+  _core_args
+  make clean "${CORE_ARGS[@]}"
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make all "${CORE_ARGS[@]}" \
+    CPPFLAGS='-D_FORTIFY_SOURCE=3' \
+    CFLAGS="$_baseline_cflags" \
+    LDFLAGS="$_baseline_ldflags"
+}
+
+check() {
+  cd "$_repo-$_commit"
+  _core_args
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make license-check test "${CORE_ARGS[@]}" < /dev/null
+}
+
+package() {
+  cd "$_repo-$_commit"
+  _core_args
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make DESTDIR="$pkgdir" PREFIX=/usr install "${CORE_ARGS[@]}"
+}

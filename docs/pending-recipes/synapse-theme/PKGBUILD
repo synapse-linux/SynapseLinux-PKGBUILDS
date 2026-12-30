@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
+pkgname=synapse-theme
+pkgver=0.1.0.alpha2
+pkgrel=1
+pkgdesc='Declarative C11 theme and global typography authority for Synapse Linux'
+arch=('x86_64')
+url='https://github.com/synapse-linux/synapse-theme'
+license=('MIT')
+depends=('glibc' 'libsynapse-core')
+makedepends=('gcc' 'make' 'pkgconf')
+checkdepends=('python' 'bash')
+optdepends=(
+  'hyprland: reload validated border colors'
+  'foot: consume generated terminal palette'
+)
+options=('!lto' '!debug')
+_repo=synapse-theme
+_commit=d2c4e615f11d0c283f2686a09f38a45e9b301c47
+_source_date_epoch=1798629263
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
+sha256sums=('32538b4cd11957addc510fa9cb6021d226fa6956d20af7015ad20bde7e3e2b76')
+
+_baseline_cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
+_baseline_ldflags='-Wl,-z,relro,-z,now -pie'
+
+_core_args() {
+  CORE_ARGS=()
+  [[ -z ${SYNAPSE_CORE_ROOT:-} ]] || CORE_ARGS+=(CORE_ROOT="$SYNAPSE_CORE_ROOT")
+}
+
+build() {
+  cd "$_repo-$_commit"
+  _core_args
+  make clean "${CORE_ARGS[@]}"
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make all "${CORE_ARGS[@]}" \
+    CPPFLAGS='-D_FORTIFY_SOURCE=3' CFLAGS="$_baseline_cflags" LDFLAGS="$_baseline_ldflags"
+}
+
+check() {
+  cd "$_repo-$_commit"
+  _core_args
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make test "${CORE_ARGS[@]}"
+}
+
+package() {
+  cd "$_repo-$_commit"
+  _core_args
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make DESTDIR="$pkgdir" PREFIX=/usr install "${CORE_ARGS[@]}"
+  install -D -m 0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -D -m 0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -D -m 0644 CHANGELOG.md "$pkgdir/usr/share/doc/$pkgname/CHANGELOG.md"
+}

@@ -1,7 +1,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-editor
 pkgver=0.1.0.alpha5
-pkgrel=1
+pkgrel=2
 pkgdesc='Lossless Editor-owned Markdown mutation provider for Synapse'
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-editor'
@@ -11,10 +11,10 @@ makedepends=('gcc' 'make' 'pkgconf')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-editor
-_commit=3ad53783a198f759043026344905fa02cd126939
+_commit=21c11dfc731a09a6e47d2fd1eebc982c134bc4a9
 _source_date_epoch=1788035241
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('491a7503206400155dfab43aa018264808df1c1fb770a63d850e9bf8c0c88dbd')
+sha256sums=('06fdcf5e6a583925511db17daee843b18f4cc602c239be0f41d4b806fb0e1018')
 
 _baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

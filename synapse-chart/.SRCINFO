@@ -1,7 +1,7 @@
 pkgbase = synapse-chart
 	pkgdesc = Bounded C4 and Knowledge graph compiler with native terminal viewer
 	pkgver = 0.1.0.alpha1
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/synapse-linux/synapse-chart
 	arch = x86_64
 	license = MIT
@@ -24,7 +24,7 @@ pkgbase = synapse-chart
 	optdepends = firefox: optional graphical interactive HTML viewing
 	options = !lto
 	options = !debug
-	source = synapse-chart-2389a71a5530df966d9cdd871658d878a148fe21.tar.gz::https://codeload.github.com/synapse-linux/synapse-chart/tar.gz/2389a71a5530df966d9cdd871658d878a148fe21
-	sha256sums = 13524eeedd25445aa38ad705adaee8097ee8d92a81b1327c4831130d58120299
+	source = synapse-chart-71fb1a0cb9b927524f7d6a2437b7e35e20f9db8f.tar.gz::https://codeload.github.com/synapse-linux/synapse-chart/tar.gz/71fb1a0cb9b927524f7d6a2437b7e35e20f9db8f
+	sha256sums = 91bf36089f8f307c46bacf0b08661aeb5264678e1de30e70cebd67ee794203e5
 
 pkgname = synapse-chart

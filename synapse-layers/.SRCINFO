@@ -1,0 +1,16 @@
+pkgbase = synapse-layers
+	pkgdesc = Read-only inspector for installed Synapse Linux semantic layer composition metadata
+	pkgver = 0.1.0.alpha1
+	pkgrel = 2
+	url = https://github.com/synapse-linux/synapse-os
+	arch = any
+	license = MIT
+	depends = bash
+	depends = util-linux
+	depends = python
+	source = synapse-layers
+	source = LICENSE
+	sha256sums = 424a850fa3b10e96ff3d8042bc89fd7fa197947ef8145290f59386f9293c9c1e
+	sha256sums = f83d3e90e0ee9f98f04a46a0dd0cf4aae4846a61f145d1ffbc4501b8ab2a1dda
+
+pkgname = synapse-layers

@@ -1,5 +1,10 @@
 libsynapse-core
 libsynapse-mdns
+synapse-layers
+synapse-background
+synapse-shortcuts
+synapse-workspaces
+synapse-surface
 synapse-doc
 synapse-chart
 synapse-editor
@@ -7,8 +12,12 @@ synapse-knowledge
 synapse-knowledge-gui
 synapse-monitor
 synapse-settings
+synapse-continuity
 synapse-files
 synapse-video
 synapse-video-gui
 synapse-hyprland
 synapse-quickshell
+bootupd
+bootc
+ec-su_axb35-dkms

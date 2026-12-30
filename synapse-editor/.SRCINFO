@@ -1,7 +1,7 @@
 pkgbase = synapse-editor
 	pkgdesc = Lossless Editor-owned Markdown mutation provider for Synapse
 	pkgver = 0.1.0.alpha5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/synapse-linux/synapse-editor
 	arch = x86_64
 	license = MIT
@@ -14,7 +14,7 @@ pkgbase = synapse-editor
 	depends = openssl
 	options = !lto
 	options = !debug
-	source = synapse-editor-3ad53783a198f759043026344905fa02cd126939.tar.gz::https://codeload.github.com/synapse-linux/synapse-editor/tar.gz/3ad53783a198f759043026344905fa02cd126939
-	sha256sums = 491a7503206400155dfab43aa018264808df1c1fb770a63d850e9bf8c0c88dbd
+	source = synapse-editor-21c11dfc731a09a6e47d2fd1eebc982c134bc4a9.tar.gz::https://codeload.github.com/synapse-linux/synapse-editor/tar.gz/21c11dfc731a09a6e47d2fd1eebc982c134bc4a9
+	sha256sums = 06fdcf5e6a583925511db17daee843b18f4cc602c239be0f41d4b806fb0e1018
 
 pkgname = synapse-editor

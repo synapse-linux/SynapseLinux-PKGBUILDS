@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
+pkgname=synapse-os-tools
+pkgver=0.1.0.alpha2
+pkgrel=1
+pkgdesc='Synapse OS first-party scheduler, isolation (B3/B4/B6), OCI layer interop, and plugin-manifest tools'
+arch=('x86_64')
+url='https://github.com/synapse-linux/synapse-os'
+license=('MIT')
+depends=('glibc' 'json-c' 'openssl' 'libsynapse-core' 'python' 'bash' 'util-linux' 'libei' 'wayland' 'systemd-libs' 'libxkbcommon')
+optdepends=(
+  'qemu-system-x86: launch QEMU/KVM guests planned by synapse-vm'
+  'scx-scheds: BPF sched_ext schedulers controlled by synapse-scheduler'
+)
+makedepends=('gcc' 'make' 'pkgconf' 'wayland-protocols')
+checkdepends=('python' 'bash')
+conflicts=('synapse-layers')
+provides=('synapse-layers')
+replaces=('synapse-layers')
+options=('!lto' '!debug')
+_repo=synapse-os
+_commit=a941e8639aa56885fc18df1b751329ed566c298e
+_source_date_epoch=1798653780
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
+# Replace with exact codeload.github.com SHA-256 once synapse-os is pushed to GitHub.
+sha256sums=('b8e7b65c57a98ab849ce0e64a8a64865b438ffa9027086e659f80670c8ed1ecf')
+
+build() {
+  cd "$_repo-$_commit"
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make BUILD_DIR="$PWD/build" all
+}
+
+check() {
+  cd "$_repo-$_commit"
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-keyring-a4.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-b3-env.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-dual-wlan.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-oci-layers.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-layer-reproducibility.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-kernel-layers.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-hardware-compositions.py
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make -C src/scheduler BUILD_DIR="$PWD/build/scheduler" test
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make -C src/sandbox BUILD_DIR="$PWD/build/sandbox" test
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make -C src/vm BUILD_DIR="$PWD/build/vm" test
+  SOURCE_DATE_EPOCH="$_source_date_epoch" python3 -B tests/test-install-layout.py \
+    --repo "$PWD" --build-dir "$PWD/build" -v
+}
+
+package() {
+  cd "$_repo-$_commit"
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make BUILD_DIR="$PWD/build" \
+    DESTDIR="$pkgdir" PREFIX=/usr install
+}

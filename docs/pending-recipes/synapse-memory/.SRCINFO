@@ -1,0 +1,24 @@
+pkgbase = synapse-memory
+	pkgdesc = Read-only C17 PSS and GPU VRAM/GTT memory observability tools (synapse-free, synapse-top)
+	pkgver = 0.1.0.alpha3
+	pkgrel = 2
+	url = https://github.com/synapse-linux/synapse-memory
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	checkdepends = bash
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	depends = glibc
+	depends = libsynapse-core
+	depends = coreutils
+	depends = gawk
+	optdepends = prometheus-node-exporter: expose scheduled textfile metrics
+	options = !lto
+	options = !debug
+	backup = etc/conf.d/synapse-memory-prometheus
+	source = synapse-memory-ee178ecb9d3fd2df23e0069c2e47742e59fda52e.tar.gz::https://codeload.github.com/synapse-linux/synapse-memory/tar.gz/ee178ecb9d3fd2df23e0069c2e47742e59fda52e
+	sha256sums = c49b0618580367dd17c9967d07576aa53766917ac71a10e2225a982ff5d23704
+
+pkgname = synapse-memory

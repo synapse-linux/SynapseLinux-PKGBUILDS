@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: MIT
+# Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
+# Immutable public source; package admission/signing remain separate gates.
+pkgname=synapse-background
+pkgver=0.1.0.alpha2
+pkgrel=4
+pkgdesc='Bounded C17 static wallpaper provider for Wayland'
+arch=('x86_64')
+url='https://github.com/synapse-linux/synapse-background'
+license=('MIT' 'HPND-sell-variant')
+depends=('glibc' 'libsynapse-core' 'wayland' 'glib2' 'gdk-pixbuf2')
+makedepends=('gcc' 'make' 'pkgconf')
+checkdepends=('python' 'bash')
+optdepends=()
+options=('!lto' '!debug')
+_commit=38d2e3b8066d6f0ac5bf65c1f32a5c757d9a95a8
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$pkgname/tar.gz/$_commit")
+sha256sums=('7e76f6366d286e24648132cd1a127e13b423f670647179816f58c33d0588e8d0')
+
+_args() {
+  CORE_ARGS=()
+  [[ -z ${SYNAPSE_CORE_ROOT:-} ]] || CORE_ARGS+=(CORE_ROOT="$SYNAPSE_CORE_ROOT")
+  BUILD_CFLAGS="-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -Wformat=2 -Wshadow -Wstrict-prototypes -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic -ffile-prefix-map=$srcdir=src -fdebug-prefix-map=$srcdir=src -fmacro-prefix-map=$srcdir=src"
+  BUILD_LDFLAGS='-Wl,--as-needed,-z,relro,-z,now -pie'
+}
+build() {
+  cd "$pkgname-$_commit"
+  _args
+  make clean "${CORE_ARGS[@]}"
+  make all "${CORE_ARGS[@]}" CPPFLAGS='-D_FORTIFY_SOURCE=3' CFLAGS="$BUILD_CFLAGS" LDFLAGS="$BUILD_LDFLAGS"
+}
+check() {
+  cd "$pkgname-$_commit"
+  _args
+  make test "${CORE_ARGS[@]}" CPPFLAGS='-D_FORTIFY_SOURCE=3' CFLAGS="$BUILD_CFLAGS" LDFLAGS="$BUILD_LDFLAGS"
+}
+package() {
+  cd "$pkgname-$_commit"
+  _args
+  make DESTDIR="$pkgdir" PREFIX=/usr install "${CORE_ARGS[@]}"
+}

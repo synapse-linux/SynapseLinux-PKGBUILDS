@@ -1,0 +1,24 @@
+pkgbase = synapse-background
+	pkgdesc = Bounded C17 static wallpaper provider for Wayland
+	pkgver = 0.1.0.alpha2
+	pkgrel = 4
+	url = https://github.com/synapse-linux/synapse-background
+	arch = x86_64
+	license = MIT
+	license = HPND-sell-variant
+	checkdepends = python
+	checkdepends = bash
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	depends = glibc
+	depends = libsynapse-core
+	depends = wayland
+	depends = glib2
+	depends = gdk-pixbuf2
+	options = !lto
+	options = !debug
+	source = synapse-background-38d2e3b8066d6f0ac5bf65c1f32a5c757d9a95a8.tar.gz::https://codeload.github.com/synapse-linux/synapse-background/tar.gz/38d2e3b8066d6f0ac5bf65c1f32a5c757d9a95a8
+	sha256sums = 7e76f6366d286e24648132cd1a127e13b423f670647179816f58c33d0588e8d0
+
+pkgname = synapse-background

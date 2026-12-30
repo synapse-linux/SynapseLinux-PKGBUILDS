@@ -1,0 +1,23 @@
+pkgbase = synapse-download-manager
+	pkgdesc = Deterministic, offline-first C17 model download and drive-synchronization engine (sdm)
+	pkgver = 0.4.0.alpha1
+	pkgrel = 1
+	url = https://github.com/synapse-linux/synapse-download-manager
+	arch = x86_64
+	license = MIT
+	checkdepends = curl
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	depends = glibc
+	depends = libsynapse-core
+	depends = openssl
+	depends = curl
+	optdepends = tmux: rejoinable live worker sessions (sdm attach)
+	optdepends = udisks2: explicit unprivileged removable-drive mounting (sdm mount)
+	options = !lto
+	options = !debug
+	source = synapse-download-manager-9bb995cc060c26949578036454bee583f91a7d34.tar.gz::https://codeload.github.com/synapse-linux/synapse-download-manager/tar.gz/9bb995cc060c26949578036454bee583f91a7d34
+	sha256sums = b33ed8e251fb9b3545e8bbdcd6d64da75a4b2b74d4b78f2d0ac58810dd534ed3
+
+pkgname = synapse-download-manager

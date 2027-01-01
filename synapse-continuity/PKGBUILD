@@ -7,15 +7,15 @@ pkgdesc='Synapse Continuity broker, encrypted peer transport, and non-activating
 arch=('x86_64')
 url='https://github.com/synapse-linux/synapse-continuity'
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'libsynapse-core' 'libsynapse-mdns' 'systemd-libs' 'wayland' 'json-c' 'openssl' 'qt6-base' 'qt6-declarative' 'qt6-quickcontrols2')
+depends=('glibc' 'gcc-libs' 'libsynapse-core' 'libsynapse-mdns' 'systemd-libs' 'wayland' 'libei' 'json-c' 'openssl' 'qt6-base' 'qt6-declarative' 'qt6-quickcontrols2')
 makedepends=('gcc' 'make' 'pkgconf' 'wayland' 'qt6-tools' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-continuity
-_commit=f21f9f0f4a81fe379d2cd1080f1d98725ea545fe
+_commit=a9b29fa45797b12d1324716468e7400fc7b411b6
 _source_date_epoch=1798636691
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('740f9e3e9fdae624d40633099ee5ccbe48409ff2db6a94d62c696e9bfea1b526')
+sha256sums=('620674665f681fbd0f6167517f405bf08d055784bd1452b70c5f4913a9713214')
 
 _baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

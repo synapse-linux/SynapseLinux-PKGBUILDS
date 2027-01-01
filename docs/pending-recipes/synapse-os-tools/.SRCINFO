@@ -29,7 +29,7 @@ pkgbase = synapse-os-tools
 	replaces = synapse-layers
 	options = !lto
 	options = !debug
-	source = synapse-os-tools-a941e8639aa56885fc18df1b751329ed566c298e.tar.gz::https://codeload.github.com/synapse-linux/synapse-os/tar.gz/a941e8639aa56885fc18df1b751329ed566c298e
-	sha256sums = b8e7b65c57a98ab849ce0e64a8a64865b438ffa9027086e659f80670c8ed1ecf
+	source = synapse-os-tools-48ebc070285ed303aa242f4b69799d27dc7d6578.tar.gz::https://codeload.github.com/synapse-linux/synapse-os/tar.gz/48ebc070285ed303aa242f4b69799d27dc7d6578
+	sha256sums = efc0caa3fe33570e371668e599c1063af0c84d9a72c1a49e14c26c67bfce2a3f
 
 pkgname = synapse-os-tools

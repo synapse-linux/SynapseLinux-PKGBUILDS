@@ -26,7 +26,7 @@ pkgbase = synapse-continuity
 	depends = qt6-quickcontrols2
 	options = !lto
 	options = !debug
-	source = synapse-continuity-a9b29fa45797b12d1324716468e7400fc7b411b6.tar.gz::https://codeload.github.com/synapse-linux/synapse-continuity/tar.gz/a9b29fa45797b12d1324716468e7400fc7b411b6
-	sha256sums = 620674665f681fbd0f6167517f405bf08d055784bd1452b70c5f4913a9713214
+	source = synapse-continuity-debc11614ced22c60aa274107bbe56d900176be5.tar.gz::https://codeload.github.com/synapse-linux/synapse-continuity/tar.gz/debc11614ced22c60aa274107bbe56d900176be5
+	sha256sums = a0e561c48236e16d8cd248c73173a6a115978d45c50f495d8b99028b49216d68
 
 pkgname = synapse-continuity

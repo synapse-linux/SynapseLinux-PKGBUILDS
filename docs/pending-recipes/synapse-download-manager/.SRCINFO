@@ -1,7 +1,7 @@
 pkgbase = synapse-download-manager
 	pkgdesc = Deterministic, offline-first C17 model download and drive-synchronization engine (sdm)
 	pkgver = 0.4.0.alpha1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/synapse-linux/synapse-download-manager
 	arch = x86_64
 	arch = aarch64
@@ -18,7 +18,7 @@ pkgbase = synapse-download-manager
 	optdepends = udisks2: explicit unprivileged removable-drive mounting (sdm mount)
 	options = !lto
 	options = !debug
-	source = synapse-download-manager-b0fdcda55fd65778024498554c0c25f56b459575.tar.gz::https://codeload.github.com/synapse-linux/synapse-download-manager/tar.gz/b0fdcda55fd65778024498554c0c25f56b459575
-	sha256sums = 657ba58aeecbd8f3114150feed5388b36c796e2caeae9568db12dba712384047
+	source = synapse-download-manager-fe728bb82e2b13e1ece3e2b387fa137f3b551460.tar.gz::https://codeload.github.com/synapse-linux/synapse-download-manager/tar.gz/fe728bb82e2b13e1ece3e2b387fa137f3b551460
+	sha256sums = 8bcb2db7b31487dc8bd669778bb5292415efc1a422939953ad00f8bce432a831
 
 pkgname = synapse-download-manager

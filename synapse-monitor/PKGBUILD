@@ -4,7 +4,7 @@
 pkgbase=synapse-monitor
 pkgname=(synapse-monitor synapse-monitor-gui)
 pkgver=0.5.0.alpha13
-pkgrel=8
+pkgrel=9
 pkgdesc='Bounded read-only system monitor with JSON contracts and native TUI'
 arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-monitor'
@@ -16,10 +16,10 @@ makedepends_x86_64=('python' 'gcc>=16.2.1' 'make' 'pkgconf'
 makedepends_aarch64=('python' 'gcc' 'make' 'pkgconf'
                      'qt6-base' 'qt6-declarative' 'qt6-tools')
 options=('!lto' '!debug')
-_commit=00de559b42dff32e3d36652764e1301b44ac047a
-_source_date_epoch=1798870299
+_commit=1b96161258d9ca89d2da13d3bfac4395b138743e
+_source_date_epoch=1798879605
 source=("$pkgbase-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$pkgbase/tar.gz/$_commit")
-sha256sums=('666eb938a48e08b51be7d45493161ab40fb4dea900cbf87b8ea8fb1354096f84')
+sha256sums=('8f05b5187ba81b420727966f72784ed25af92a47bfafbe2c764475ca9b47cfc0')
 export SOURCE_DATE_EPOCH="$_source_date_epoch"
 
 _arch_make_args() {

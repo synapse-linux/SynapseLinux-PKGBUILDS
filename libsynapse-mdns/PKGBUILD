@@ -2,7 +2,7 @@
 # Maintainer: Synapse Linux packaging
 pkgname=libsynapse-mdns
 pkgver=0.2.0.dev.20261027
-pkgrel=2
+pkgrel=3
 pkgdesc='Shared API/ABI 1.1 mDNS SDK over Avahi with continuous watch lifecycle'
 arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/libsynapse-mdns'
@@ -11,10 +11,10 @@ depends=('avahi>=0.8')
 makedepends=('avahi' 'pkgconf')
 options=('staticlibs' '!lto' '!debug')
 _repo=libsynapse-mdns
-_commit=82db82b2962743068fb01a81c6cb0bc25367105d
-_source_date_epoch=1798870321
+_commit=08f47abcc9e3397b13f23d834beb0f23b807082a
+_source_date_epoch=1798879605
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('414565b87b793848414a9f97459c912755c35ef98144d8fe4c0a827cbe93cede')
+sha256sums=('5bf41ea1ad4f8d7d2d4f2e5259ee39aebb5109cde0bd87f4c7b9ef287108ed00')
 
 _arch_flags() {
   local source_root="$srcdir/$_repo-$_commit"
@@ -25,7 +25,7 @@ _arch_flags() {
     else
       _cflags="-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong $repro"
     fi
-    _ldflags='-Wl,-z,relro,-z,now -Wl,-z,max-page-size=65536 -Wl,-z,force-bti'
+    _ldflags='-Wl,-z,relro,-z,now -Wl,-z,max-page-size=65536'
   else
     _cflags="-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong $repro"
     _ldflags='-Wl,-z,relro,-z,now'

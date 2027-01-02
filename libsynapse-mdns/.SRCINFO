@@ -1,7 +1,7 @@
 pkgbase = libsynapse-mdns
 	pkgdesc = Shared API/ABI 1.1 mDNS SDK over Avahi with continuous watch lifecycle
 	pkgver = 0.2.0.dev.20261027
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/synapse-linux/libsynapse-mdns
 	arch = x86_64
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = libsynapse-mdns
 	options = staticlibs
 	options = !lto
 	options = !debug
-	source = libsynapse-mdns-82db82b2962743068fb01a81c6cb0bc25367105d.tar.gz::https://codeload.github.com/synapse-linux/libsynapse-mdns/tar.gz/82db82b2962743068fb01a81c6cb0bc25367105d
-	sha256sums = 414565b87b793848414a9f97459c912755c35ef98144d8fe4c0a827cbe93cede
+	source = libsynapse-mdns-08f47abcc9e3397b13f23d834beb0f23b807082a.tar.gz::https://codeload.github.com/synapse-linux/libsynapse-mdns/tar.gz/08f47abcc9e3397b13f23d834beb0f23b807082a
+	sha256sums = 5bf41ea1ad4f8d7d2d4f2e5259ee39aebb5109cde0bd87f4c7b9ef287108ed00
 
 pkgname = libsynapse-mdns

@@ -2,7 +2,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-ai-manager
 pkgver=0.1.0.alpha1
-pkgrel=2
+pkgrel=3
 pkgdesc='Deterministic C17 local AI engine manager with YAML adapters, VRAM admission, and loopback guard'
 arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-ai-manager'
@@ -12,11 +12,11 @@ makedepends=('gcc' 'make' 'pkgconf')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-ai-manager
-_commit=49c91d83c52fad1ba20853074c59f0b4c35c9da0
-_source_date_epoch=1798870299
+_commit=f0ae5b2939586687b609a0aefadd9668bb342aa6
+_source_date_epoch=1798879605
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-ai-manager is pushed to GitHub.
-sha256sums=('4ac4d59fc565133bb173b0eb105f0a560eb863191fc82ef33da1871bf64b8357')
+sha256sums=('9f00bbb1868828c597d1739c62a02001da63d8e523fc3120964af63ce54df4d6')
 
 build() {
   cd "$_repo-$_commit"

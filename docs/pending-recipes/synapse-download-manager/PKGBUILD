@@ -2,7 +2,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-download-manager
 pkgver=0.4.0.alpha1
-pkgrel=2
+pkgrel=3
 pkgdesc='Deterministic, offline-first C17 model download and drive-synchronization engine (sdm)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-download-manager'
@@ -16,11 +16,11 @@ makedepends=('gcc' 'make' 'pkgconf')
 checkdepends=('curl')
 options=('!lto' '!debug')
 _repo=synapse-download-manager
-_commit=b0fdcda55fd65778024498554c0c25f56b459575
-_source_date_epoch=1798870299
+_commit=fe728bb82e2b13e1ece3e2b387fa137f3b551460
+_source_date_epoch=1798879605
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-download-manager is pushed to GitHub.
-sha256sums=('657ba58aeecbd8f3114150feed5388b36c796e2caeae9568db12dba712384047')
+sha256sums=('8bcb2db7b31487dc8bd669778bb5292415efc1a422939953ad00f8bce432a831')
 
 _arch_flags() {
   if [[ ${CARCH:-} == aarch64 ]]; then
@@ -29,7 +29,7 @@ _arch_flags() {
       march_flags="$SYNAPSE_ARM_MARCH_FLAGS"
     fi
     _cflags="-O2 -g -std=c17 -pthread -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE $march_flags"
-    _ldflags='-Wl,-z,relro,-z,now -pthread -pie -Wl,-z,max-page-size=65536 -Wl,-z,force-bti'
+    _ldflags='-Wl,-z,relro,-z,now -pthread -pie -Wl,-z,max-page-size=65536'
   else
     _cflags='-O2 -g -std=c17 -pthread -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
     _ldflags='-Wl,-z,relro,-z,now -pthread -pie'

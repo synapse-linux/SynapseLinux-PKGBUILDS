@@ -2,7 +2,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-continuity
 pkgver=0.1.0.alpha1
-pkgrel=6
+pkgrel=7
 pkgdesc='Synapse Continuity broker, encrypted peer transport, and non-activating Qt6 Touch Auxiliary Surface'
 arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-continuity'
@@ -12,10 +12,10 @@ makedepends=('gcc' 'make' 'pkgconf' 'wayland' 'qt6-tools' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-continuity
-_commit=bb849f9efbd1e3cc299a2aca6fe19e4794ad32b6
-_source_date_epoch=1798870299
+_commit=36d992b4b753fa643da6f21b6616869e961be4a6
+_source_date_epoch=1798879605
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('177958f20020cd43390fb16391305873250a1884c7833fb4a5bdab83fad6372d')
+sha256sums=('e18accffe1fcf4c5e61676b9a64503f37464e3c55ff5f84ea49bac458e9da31b')
 
 _arch_flags() {
   if [[ ${CARCH:-} == aarch64 ]]; then
@@ -25,7 +25,7 @@ _arch_flags() {
     fi
     _cflags="-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE $march_flags"
     _cxxflags="$march_flags"
-    _ldflags='-Wl,-z,relro,-z,now -pie -Wl,-z,max-page-size=65536 -Wl,-z,force-bti'
+    _ldflags='-Wl,-z,relro,-z,now -pie -Wl,-z,max-page-size=65536'
   else
     _cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
     _cxxflags=''

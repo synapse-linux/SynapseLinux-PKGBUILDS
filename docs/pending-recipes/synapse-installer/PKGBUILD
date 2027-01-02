@@ -2,7 +2,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-installer
 pkgver=0.1.0.alpha2
-pkgrel=4
+pkgrel=5
 pkgdesc='Signed Ed25519 OCI/Btrfs installer core (release/v1+v2) and unified Qt6/QML graphical installer'
 arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-installer'
@@ -12,11 +12,11 @@ makedepends=('gcc' 'make' 'pkgconf' 'qt6-base' 'qt6-declarative' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-installer
-_commit=6124635d95af97f94b9d8181b113c79d164b9adf
-_source_date_epoch=1798870299
+_commit=c572ad361236c27b8b979dd154adf5f09cceb03d
+_source_date_epoch=1798879605
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-installer develop is pushed to GitHub.
-sha256sums=('42a61f9511212c8187d8123c9caf91f882ebcb6a7d4f5e438b03d273f46dc0d1')
+sha256sums=('4e8c46955b39ae43ecc4ae583b924d8c60ff12c386a56e589d3a7a1261aa4ad6')
 
 _arch_flags() {
   if [[ ${CARCH:-} == aarch64 ]]; then
@@ -26,7 +26,7 @@ _arch_flags() {
     fi
     _cflags="-O2 -g $march_flags"
     _cxxflags="-O2 -g $march_flags"
-    _ldflags='-Wl,-z,max-page-size=65536 -Wl,-z,force-bti'
+    _ldflags='-Wl,-z,max-page-size=65536'
   else
     _cflags='-O2 -g -march=x86-64 -mtune=generic'
     _cxxflags='-O2 -g -march=x86-64 -mtune=generic'

@@ -12,10 +12,10 @@ makedepends=('gcc' 'make' 'pkgconf' 'wayland' 'qt6-tools' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-continuity
-_commit=a9b29fa45797b12d1324716468e7400fc7b411b6
+_commit=debc11614ced22c60aa274107bbe56d900176be5
 _source_date_epoch=1798636691
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('620674665f681fbd0f6167517f405bf08d055784bd1452b70c5f4913a9713214')
+sha256sums=('a0e561c48236e16d8cd248c73173a6a115978d45c50f495d8b99028b49216d68')
 
 _baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
 _baseline_ldflags='-Wl,-z,relro,-z,now -pie'

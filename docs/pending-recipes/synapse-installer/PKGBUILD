@@ -2,9 +2,9 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-installer
 pkgver=0.1.0.alpha2
-pkgrel=2
+pkgrel=3
 pkgdesc='Signed Ed25519 OCI/Btrfs installer core (release/v1+v2) and unified Qt6/QML graphical installer'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-installer'
 license=('MIT')
 depends=('glibc' 'gcc-libs' 'json-c' 'openssl' 'qt6-base' 'qt6-declarative' 'qt6-quickcontrols2')
@@ -12,25 +12,41 @@ makedepends=('gcc' 'make' 'pkgconf' 'qt6-base' 'qt6-declarative' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-installer
-_commit=a4e5a87c1f0daaff590f26f112f5a614b3a952da
-_source_date_epoch=1798649679
+_commit=6124635d95af97f94b9d8181b113c79d164b9adf
+_source_date_epoch=1798870299
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-installer develop is pushed to GitHub.
-sha256sums=('c015b325e9920868485e6a64dd7da328d0e76a5b9ef2b7cf59f83e93ad3ea5b9')
+sha256sums=('42a61f9511212c8187d8123c9caf91f882ebcb6a7d4f5e438b03d273f46dc0d1')
 
-_baseline_cflags='-O2 -g -march=x86-64 -mtune=generic'
-_baseline_cxxflags='-O2 -g -march=x86-64 -mtune=generic'
+_arch_flags() {
+  if [[ ${CARCH:-} == aarch64 ]]; then
+    local march_flags='-march=armv8-a -mtune=generic -mbranch-protection=standard'
+    if [[ ${SYNAPSE_ARM_TIER_OVERRIDE:-0} == 1 && -n ${SYNAPSE_ARM_MARCH_FLAGS:-} ]]; then
+      march_flags="$SYNAPSE_ARM_MARCH_FLAGS"
+    fi
+    _cflags="-O2 -g $march_flags"
+    _cxxflags="-O2 -g $march_flags"
+    _ldflags='-Wl,-z,max-page-size=65536 -Wl,-z,force-bti'
+  else
+    _cflags='-O2 -g -march=x86-64 -mtune=generic'
+    _cxxflags='-O2 -g -march=x86-64 -mtune=generic'
+    _ldflags=''
+  fi
+}
 
 build() {
   cd "$_repo-$_commit"
+  _arch_flags
   make clean
   make -C gui clean
   SOURCE_DATE_EPOCH="$_source_date_epoch" make all \
     CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CFLAGS="$_baseline_cflags"
+    CFLAGS="$_cflags" \
+    LDFLAGS="$_ldflags"
   SOURCE_DATE_EPOCH="$_source_date_epoch" make -C gui all \
     CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CXXFLAGS="$_baseline_cxxflags"
+    CXXFLAGS="$_cxxflags" \
+    LDFLAGS="$_ldflags"
 }
 
 check() {

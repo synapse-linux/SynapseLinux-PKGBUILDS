@@ -1,9 +1,9 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=libsynapse-core
 pkgver=0.1.0.alpha1
-pkgrel=3
+pkgrel=4
 pkgdesc='Bounded C support library for Synapse first-party applications'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/libsynapse-core'
 license=('MIT')
 depends=('glibc')
@@ -11,33 +11,46 @@ makedepends=('gcc' 'make')
 provides=('libsynapse-core.so=0-64')
 options=('!lto' '!debug')
 _repo=libsynapse-core
-_commit=2889523ed6142f0b15e5df20d8ca76a03055bca5
-_source_date_epoch=1788035241
+_commit=13453d3e315e02d5fa5b52ea02c91e112e9a8335
+_source_date_epoch=1798859917
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('c99f71188bf4cada7ae1849569da661171a5b08e9b58c52c37dd117cb099baa5')
+sha256sums=('76688bc5c2de29b7319b991a04e6c6b65b138abae66943221e0f61588a689261')
 
-_baseline_cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC -march=x86-64 -mtune=generic'
-_baseline_ldflags='-Wl,-z,relro,-z,now'
+_arch_flags() {
+  if [[ ${CARCH:-} == aarch64 ]]; then
+    if [[ ${SYNAPSE_ARM_TIER_OVERRIDE:-0} == 1 && -n ${CFLAGS:-} ]]; then
+      _cflags="-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC ${SYNAPSE_ARM_MARCH_FLAGS:--march=armv8-a -mtune=generic -mbranch-protection=standard}"
+    else
+      _cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC -march=armv8-a -mtune=generic -mbranch-protection=standard'
+    fi
+    _ldflags='-Wl,-z,relro,-z,now -Wl,-z,max-page-size=65536 -Wl,-z,force-bti'
+  else
+    _cflags='-O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIC -march=x86-64 -mtune=generic'
+    _ldflags='-Wl,-z,relro,-z,now'
+  fi
+}
 
 build() {
   cd "$_repo-$_commit"
+  _arch_flags
   local source_root="$srcdir/$_repo-$_commit"
   local reproducible_flags="-ffile-prefix-map=$source_root=. -fdebug-prefix-map=$source_root=. -fmacro-prefix-map=$source_root=."
   make clean
   SOURCE_DATE_EPOCH="$_source_date_epoch" make all \
     CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CFLAGS="$_baseline_cflags $reproducible_flags" \
-    LDFLAGS="$_baseline_ldflags"
+    CFLAGS="$_cflags $reproducible_flags" \
+    LDFLAGS="$_ldflags"
 }
 
 check() {
   cd "$_repo-$_commit"
+  _arch_flags
   local source_root="$srcdir/$_repo-$_commit"
   local reproducible_flags="-ffile-prefix-map=$source_root=. -fdebug-prefix-map=$source_root=. -fmacro-prefix-map=$source_root=."
   SOURCE_DATE_EPOCH="$_source_date_epoch" make test \
     CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CFLAGS="$_baseline_cflags $reproducible_flags" \
-    LDFLAGS="$_baseline_ldflags"
+    CFLAGS="$_cflags $reproducible_flags" \
+    LDFLAGS="$_ldflags"
 }
 
 package() {

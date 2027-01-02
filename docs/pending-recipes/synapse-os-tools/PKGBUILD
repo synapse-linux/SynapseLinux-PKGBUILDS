@@ -2,7 +2,7 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-os-tools
 pkgver=0.1.0.alpha2
-pkgrel=3
+pkgrel=4
 pkgdesc='Synapse OS first-party scheduler, isolation (B3/B4/B6), OCI layer interop, and plugin-manifest tools'
 arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-os'
@@ -23,11 +23,11 @@ provides=('synapse-layers')
 replaces=('synapse-layers')
 options=('!lto' '!debug')
 _repo=synapse-os
-_commit=0b5af17c67a6cca34e9d520308dd00915bb76253
-_source_date_epoch=1798879605
+_commit=32d75cd04a7bf5b2533a93a54aad6a15c5c0734d
+_source_date_epoch=1798880154
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-os is pushed to GitHub.
-sha256sums=('4e7ab6bb1bf70e4bf8fb8964f6dddf5c1f34068106ff3a667ccc7a36b1027f2b')
+sha256sums=('7d5599290ad8d0b02187c27d512e2f3f55e95fb66b63074ff9945d3c413aff62')
 
 build() {
   cd "$_repo-$_commit"

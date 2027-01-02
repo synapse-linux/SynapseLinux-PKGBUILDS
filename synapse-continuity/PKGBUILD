@@ -2,12 +2,12 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-continuity
 pkgver=0.1.0.alpha1
-pkgrel=4
+pkgrel=5
 pkgdesc='Synapse Continuity broker, encrypted peer transport, and non-activating Qt6 Touch Auxiliary Surface'
 arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-continuity'
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'libsynapse-core' 'libsynapse-mdns' 'systemd-libs' 'wayland' 'libei' 'json-c' 'openssl' 'qt6-base' 'qt6-declarative' 'qt6-quickcontrols2')
+depends=('glibc' 'gcc-libs' 'libsynapse-core' 'libsynapse-mdns' 'systemd-libs' 'wayland' 'libei' 'json-c' 'openssl' 'qt6-base' 'qt6-declarative')
 makedepends=('gcc' 'make' 'pkgconf' 'wayland' 'qt6-tools' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')

@@ -2,12 +2,12 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-installer
 pkgver=0.1.0.alpha2
-pkgrel=3
+pkgrel=4
 pkgdesc='Signed Ed25519 OCI/Btrfs installer core (release/v1+v2) and unified Qt6/QML graphical installer'
 arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-installer'
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'json-c' 'openssl' 'qt6-base' 'qt6-declarative' 'qt6-quickcontrols2')
+depends=('glibc' 'gcc-libs' 'json-c' 'openssl' 'qt6-base' 'qt6-declarative')
 makedepends=('gcc' 'make' 'pkgconf' 'qt6-base' 'qt6-declarative' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')

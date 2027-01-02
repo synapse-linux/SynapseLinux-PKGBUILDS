@@ -1,15 +1,15 @@
 pkgbase = synapse-monitor
 	pkgdesc = Bounded read-only system monitor with JSON contracts and native TUI
 	pkgver = 0.5.0.alpha13
-	pkgrel = 9
+	pkgrel = 10
 	url = https://github.com/synapse-linux/synapse-monitor
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	options = !lto
 	options = !debug
-	source = synapse-monitor-1b96161258d9ca89d2da13d3bfac4395b138743e.tar.gz::https://codeload.github.com/synapse-linux/synapse-monitor/tar.gz/1b96161258d9ca89d2da13d3bfac4395b138743e
-	sha256sums = 8f05b5187ba81b420727966f72784ed25af92a47bfafbe2c764475ca9b47cfc0
+	source = synapse-monitor-0f069c15d0b76f229668a4c118d5a35fc4ab5e1c.tar.gz::https://codeload.github.com/synapse-linux/synapse-monitor/tar.gz/0f069c15d0b76f229668a4c118d5a35fc4ab5e1c
+	sha256sums = 77d4af0e91a49ac32f46ddffc2eb925779fb683e311f47c28d399ba2425fde4d
 	depends_x86_64 = glibc>=2.44
 	makedepends_x86_64 = python
 	makedepends_x86_64 = gcc>=16.2.1
@@ -34,12 +34,12 @@ pkgname = synapse-monitor
 
 pkgname = synapse-monitor-gui
 	pkgdesc = Typed Qt graphical presentation for Synapse Monitor
-	depends_x86_64 = synapse-monitor=0.5.0.alpha13-9
+	depends_x86_64 = synapse-monitor=0.5.0.alpha13-10
 	depends_x86_64 = libgcc>=16.2.1
 	depends_x86_64 = libstdc++>=16.2.1
 	depends_x86_64 = qt6-base>=6.11.2
 	depends_x86_64 = qt6-declarative>=6.11.2
-	depends_aarch64 = synapse-monitor=0.5.0.alpha13-9
+	depends_aarch64 = synapse-monitor=0.5.0.alpha13-10
 	depends_aarch64 = gcc-libs
 	depends_aarch64 = qt6-base
 	depends_aarch64 = qt6-declarative

@@ -1,9 +1,10 @@
 pkgbase = libsynapse-core
 	pkgdesc = Bounded C support library for Synapse first-party applications
 	pkgver = 0.1.0.alpha1
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/synapse-linux/libsynapse-core
 	arch = x86_64
+	arch = aarch64
 	license = MIT
 	makedepends = gcc
 	makedepends = make
@@ -11,7 +12,7 @@ pkgbase = libsynapse-core
 	provides = libsynapse-core.so=0-64
 	options = !lto
 	options = !debug
-	source = libsynapse-core-2889523ed6142f0b15e5df20d8ca76a03055bca5.tar.gz::https://codeload.github.com/synapse-linux/libsynapse-core/tar.gz/2889523ed6142f0b15e5df20d8ca76a03055bca5
-	sha256sums = c99f71188bf4cada7ae1849569da661171a5b08e9b58c52c37dd117cb099baa5
+	source = libsynapse-core-13453d3e315e02d5fa5b52ea02c91e112e9a8335.tar.gz::https://codeload.github.com/synapse-linux/libsynapse-core/tar.gz/13453d3e315e02d5fa5b52ea02c91e112e9a8335
+	sha256sums = 76688bc5c2de29b7319b991a04e6c6b65b138abae66943221e0f61588a689261
 
 pkgname = libsynapse-core

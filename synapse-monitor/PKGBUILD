@@ -4,36 +4,49 @@
 pkgbase=synapse-monitor
 pkgname=(synapse-monitor synapse-monitor-gui)
 pkgver=0.5.0.alpha13
-pkgrel=7
+pkgrel=8
 pkgdesc='Bounded read-only system monitor with JSON contracts and native TUI'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-monitor'
 license=('MIT')
-depends=('glibc>=2.44')
-makedepends=('python' 'gcc>=16.2.1' 'make' 'pkgconf'
-             'qt6-base>=6.11.2' 'qt6-declarative>=6.11.2' 'qt6-tools>=6.11.2')
+depends_x86_64=('glibc>=2.44')
+depends_aarch64=('glibc>=2.39')
+makedepends_x86_64=('python' 'gcc>=16.2.1' 'make' 'pkgconf'
+                    'qt6-base>=6.11.2' 'qt6-declarative>=6.11.2' 'qt6-tools>=6.11.2')
+makedepends_aarch64=('python' 'gcc' 'make' 'pkgconf'
+                     'qt6-base' 'qt6-declarative' 'qt6-tools')
 options=('!lto' '!debug')
-_commit=7901db68acd297a9a5ac1ba15089db98683ed444
-_source_date_epoch=1790056445
+_commit=00de559b42dff32e3d36652764e1301b44ac047a
+_source_date_epoch=1798870299
 source=("$pkgbase-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$pkgbase/tar.gz/$_commit")
-sha256sums=('42cb1c3e0b3b370fe6a7fa2870a0fdaad42b8dc06fe726e8cfe7c2307e95cace')
+sha256sums=('666eb938a48e08b51be7d45493161ab40fb4dea900cbf87b8ea8fb1354096f84')
 export SOURCE_DATE_EPOCH="$_source_date_epoch"
+
+_arch_make_args() {
+  ARCH_MAKE_ARGS=()
+  if [[ ${CARCH:-} == aarch64 && ${SYNAPSE_ARM_TIER_OVERRIDE:-0} == 1 && -n ${SYNAPSE_ARM_MARCH_FLAGS:-} ]]; then
+    ARCH_MAKE_ARGS+=(CFLAGS="$SYNAPSE_ARM_MARCH_FLAGS" CXXFLAGS="$SYNAPSE_ARM_MARCH_FLAGS")
+  fi
+}
 
 build() {
   cd "$srcdir/$pkgbase-$_commit"
-  make BUILD_GUI=0 BUILD_DIR=build-core cli
-  make BUILD_GUI=1 BUILD_DIR=build-gui all
+  _arch_make_args
+  make BUILD_GUI=0 BUILD_DIR=build-core "${ARCH_MAKE_ARGS[@]}" cli
+  make BUILD_GUI=1 BUILD_DIR=build-gui "${ARCH_MAKE_ARGS[@]}" all
 }
 
 check() {
   cd "$srcdir/$pkgbase-$_commit"
-  make BUILD_GUI=0 BUILD_DIR=build-core test
-  make BUILD_GUI=1 BUILD_DIR=build-gui test
+  _arch_make_args
+  make BUILD_GUI=0 BUILD_DIR=build-core "${ARCH_MAKE_ARGS[@]}" test
+  make BUILD_GUI=1 BUILD_DIR=build-gui "${ARCH_MAKE_ARGS[@]}" test
 }
 
 package_synapse-monitor() {
   pkgdesc='Read-only system monitor CLI/TUI with versioned JSON contracts'
-  depends=('glibc>=2.44')
+  depends_x86_64=('glibc>=2.44')
+  depends_aarch64=('glibc>=2.39')
   cd "$srcdir/$pkgbase-$_commit"
   make BUILD_GUI=0 BUILD_DIR=build-core DESTDIR="$pkgdir" PREFIX=/usr install-cli
 }
@@ -42,8 +55,9 @@ package_synapse-monitor-gui() {
   pkgdesc='Typed Qt graphical presentation for Synapse Monitor'
   # Conservative tested floors; a coherent full target cohort is still required.
   # Qt 6.11's Wayland client platform plugin is owned by qt6-base.
-  depends=("synapse-monitor=$pkgver-$pkgrel" 'libgcc>=16.2.1' 'libstdc++>=16.2.1'
-           'qt6-base>=6.11.2' 'qt6-declarative>=6.11.2')
+  depends_x86_64=("synapse-monitor=$pkgver-$pkgrel" 'libgcc>=16.2.1' 'libstdc++>=16.2.1'
+                  'qt6-base>=6.11.2' 'qt6-declarative>=6.11.2')
+  depends_aarch64=("synapse-monitor=$pkgver-$pkgrel" 'gcc-libs' 'qt6-base' 'qt6-declarative')
   cd "$srcdir/$pkgbase-$_commit"
   make BUILD_GUI=1 BUILD_DIR=build-gui DESTDIR="$pkgdir" PREFIX=/usr install-gui
 }

@@ -2,9 +2,9 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-continuity
 pkgver=0.1.0.alpha1
-pkgrel=4
+pkgrel=5
 pkgdesc='Synapse Continuity broker, encrypted peer transport, and non-activating Qt6 Touch Auxiliary Surface'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-continuity'
 license=('MIT')
 depends=('glibc' 'gcc-libs' 'libsynapse-core' 'libsynapse-mdns' 'systemd-libs' 'wayland' 'libei' 'json-c' 'openssl' 'qt6-base' 'qt6-declarative' 'qt6-quickcontrols2')
@@ -12,13 +12,26 @@ makedepends=('gcc' 'make' 'pkgconf' 'wayland' 'qt6-tools' 'python')
 checkdepends=('python')
 options=('!lto' '!debug')
 _repo=synapse-continuity
-_commit=d2ac7013cf46ff52ecd1a9dac26a73440bef3e1d
-_source_date_epoch=1798864396
+_commit=bb849f9efbd1e3cc299a2aca6fe19e4794ad32b6
+_source_date_epoch=1798870299
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('c391dfd885dedbb95058976fe5bc85163f25d95131e3f9161b5196517800e71a')
+sha256sums=('177958f20020cd43390fb16391305873250a1884c7833fb4a5bdab83fad6372d')
 
-_baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
-_baseline_ldflags='-Wl,-z,relro,-z,now -pie'
+_arch_flags() {
+  if [[ ${CARCH:-} == aarch64 ]]; then
+    local march_flags='-march=armv8-a -mtune=generic -mbranch-protection=standard'
+    if [[ ${SYNAPSE_ARM_TIER_OVERRIDE:-0} == 1 && -n ${SYNAPSE_ARM_MARCH_FLAGS:-} ]]; then
+      march_flags="$SYNAPSE_ARM_MARCH_FLAGS"
+    fi
+    _cflags="-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE $march_flags"
+    _cxxflags="$march_flags"
+    _ldflags='-Wl,-z,relro,-z,now -pie -Wl,-z,max-page-size=65536 -Wl,-z,force-bti'
+  else
+    _cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
+    _cxxflags=''
+    _ldflags='-Wl,-z,relro,-z,now -pie'
+  fi
+}
 
 _sdk_args() {
   SDK_ARGS=()
@@ -28,19 +41,26 @@ _sdk_args() {
 
 build() {
   cd "$_repo-$_commit"
+  _arch_flags
   _sdk_args
   make clean "${SDK_ARGS[@]}"
   SOURCE_DATE_EPOCH="$_source_date_epoch" make all gui-all "${SDK_ARGS[@]}" \
     CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CFLAGS="$_baseline_cflags" \
-    LDFLAGS="$_baseline_ldflags"
+    CFLAGS="$_cflags" \
+    CXXFLAGS="$_cxxflags" \
+    LDFLAGS="$_ldflags"
 }
 
 check() {
   cd "$_repo-$_commit"
+  _arch_flags
   _sdk_args
   SOURCE_DATE_EPOCH="$_source_date_epoch" make mdns-test input-lease-test \
-    clipboard-io-test trust-test display-test gui-test "${SDK_ARGS[@]}"
+    clipboard-io-test trust-test display-test gui-test "${SDK_ARGS[@]}" \
+    CPPFLAGS='-D_FORTIFY_SOURCE=3' \
+    CFLAGS="$_cflags" \
+    CXXFLAGS="$_cxxflags" \
+    LDFLAGS="$_ldflags"
 }
 
 package() {

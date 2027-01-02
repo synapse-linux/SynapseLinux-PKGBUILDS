@@ -2,9 +2,9 @@
 # Maintainer: Mario Giustiniani <mariogiustiniani@gmail.com>
 pkgname=synapse-download-manager
 pkgver=0.4.0.alpha1
-pkgrel=1
+pkgrel=2
 pkgdesc='Deterministic, offline-first C17 model download and drive-synchronization engine (sdm)'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/synapse-download-manager'
 license=('MIT')
 depends=('glibc' 'libsynapse-core' 'openssl' 'curl')
@@ -16,14 +16,25 @@ makedepends=('gcc' 'make' 'pkgconf')
 checkdepends=('curl')
 options=('!lto' '!debug')
 _repo=synapse-download-manager
-_commit=9bb995cc060c26949578036454bee583f91a7d34
-_source_date_epoch=1798652739
+_commit=b0fdcda55fd65778024498554c0c25f56b459575
+_source_date_epoch=1798870299
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
 # Replace with exact codeload.github.com SHA-256 once synapse-download-manager is pushed to GitHub.
-sha256sums=('b33ed8e251fb9b3545e8bbdcd6d64da75a4b2b74d4b78f2d0ac58810dd534ed3')
+sha256sums=('657ba58aeecbd8f3114150feed5388b36c796e2caeae9568db12dba712384047')
 
-_baseline_cflags='-O2 -g -std=c17 -pthread -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
-_baseline_ldflags='-Wl,-z,relro,-z,now -pthread -pie'
+_arch_flags() {
+  if [[ ${CARCH:-} == aarch64 ]]; then
+    local march_flags='-march=armv8-a -mtune=generic -mbranch-protection=standard'
+    if [[ ${SYNAPSE_ARM_TIER_OVERRIDE:-0} == 1 && -n ${SYNAPSE_ARM_MARCH_FLAGS:-} ]]; then
+      march_flags="$SYNAPSE_ARM_MARCH_FLAGS"
+    fi
+    _cflags="-O2 -g -std=c17 -pthread -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE $march_flags"
+    _ldflags='-Wl,-z,relro,-z,now -pthread -pie -Wl,-z,max-page-size=65536 -Wl,-z,force-bti'
+  else
+    _cflags='-O2 -g -std=c17 -pthread -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong -fPIE -march=x86-64 -mtune=generic'
+    _ldflags='-Wl,-z,relro,-z,now -pthread -pie'
+  fi
+}
 
 _core_args() {
   CORE_ARGS=()
@@ -32,18 +43,23 @@ _core_args() {
 
 build() {
   cd "$_repo-$_commit"
+  _arch_flags
   _core_args
   make clean "${CORE_ARGS[@]}"
   SOURCE_DATE_EPOCH="$_source_date_epoch" make all "${CORE_ARGS[@]}" \
     CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CFLAGS="$_baseline_cflags" \
-    LDFLAGS="$_baseline_ldflags"
+    CFLAGS="$_cflags" \
+    LDFLAGS="$_ldflags"
 }
 
 check() {
   cd "$_repo-$_commit"
+  _arch_flags
   _core_args
-  SOURCE_DATE_EPOCH="$_source_date_epoch" make license-check test "${CORE_ARGS[@]}" < /dev/null
+  SOURCE_DATE_EPOCH="$_source_date_epoch" make license-check test "${CORE_ARGS[@]}" \
+    CPPFLAGS='-D_FORTIFY_SOURCE=3' \
+    CFLAGS="$_cflags" \
+    LDFLAGS="$_ldflags" < /dev/null
 }
 
 package() {

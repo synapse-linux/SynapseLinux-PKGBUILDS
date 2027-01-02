@@ -2,50 +2,62 @@
 # Maintainer: Synapse Linux packaging
 pkgname=libsynapse-mdns
 pkgver=0.2.0.dev.20261027
-pkgrel=1
+pkgrel=2
 pkgdesc='Shared API/ABI 1.1 mDNS SDK over Avahi with continuous watch lifecycle'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://github.com/synapse-linux/libsynapse-mdns'
 license=('MIT')
 depends=('avahi>=0.8')
 makedepends=('avahi' 'pkgconf')
 options=('staticlibs' '!lto' '!debug')
 _repo=libsynapse-mdns
-_commit=7c76d119cbbd29de52e2c388c50f58dac4918991
-_source_date_epoch=1792301366
-_baseline_cflags='-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong'
-_baseline_ldflags='-Wl,-z,relro,-z,now'
+_commit=82db82b2962743068fb01a81c6cb0bc25367105d
+_source_date_epoch=1798870321
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/synapse-linux/$_repo/tar.gz/$_commit")
-sha256sums=('b1eeba192b3907e3eefbf0b8b732854174b35fabb11e3217a2f0ee9c62363012')
+sha256sums=('414565b87b793848414a9f97459c912755c35ef98144d8fe4c0a827cbe93cede')
 
-_build_flags() {
+_arch_flags() {
   local source_root="$srcdir/$_repo-$_commit"
-  printf '%s' "$_baseline_cflags -ffile-prefix-map=$source_root=. -fdebug-prefix-map=$source_root=. -fmacro-prefix-map=$source_root=."
+  local repro="-ffile-prefix-map=$source_root=. -fdebug-prefix-map=$source_root=. -fmacro-prefix-map=$source_root=."
+  if [[ ${CARCH:-} == aarch64 ]]; then
+    if [[ ${SYNAPSE_ARM_TIER_OVERRIDE:-0} == 1 && -n ${SYNAPSE_ARM_MARCH_FLAGS:-} ]]; then
+      _cflags="-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong ${SYNAPSE_ARM_MARCH_FLAGS} $repro"
+    else
+      _cflags="-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong $repro"
+    fi
+    _ldflags='-Wl,-z,relro,-z,now -Wl,-z,max-page-size=65536 -Wl,-z,force-bti'
+  else
+    _cflags="-O2 -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong $repro"
+    _ldflags='-Wl,-z,relro,-z,now'
+  fi
 }
 
 build() {
   cd "$srcdir/$_repo-$_commit"
+  _arch_flags
   make -rR clean
   SOURCE_DATE_EPOCH="$_source_date_epoch" make -rR all \
     CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CFLAGS="$(_build_flags)" \
-    LDFLAGS="$_baseline_ldflags"
+    CFLAGS="$_cflags" \
+    LDFLAGS="$_ldflags"
 }
 
 check() {
   cd "$srcdir/$_repo-$_commit"
+  _arch_flags
   SOURCE_DATE_EPOCH="$_source_date_epoch" make -rR test \
     CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CFLAGS="$(_build_flags)" \
-    LDFLAGS="$_baseline_ldflags"
+    CFLAGS="$_cflags" \
+    LDFLAGS="$_ldflags"
 }
 
 package() {
   cd "$srcdir/$_repo-$_commit"
+  _arch_flags
   SOURCE_DATE_EPOCH="$_source_date_epoch" make -rR \
     DESTDIR="$pkgdir" PREFIX=/usr LIBDIR=/usr/lib INCLUDEDIR=/usr/include \
     DATADIR=/usr/share PKGCONFIGDIR=/usr/lib/pkgconfig \
     CPPFLAGS='-D_FORTIFY_SOURCE=3' \
-    CFLAGS="$(_build_flags)" \
-    LDFLAGS="$_baseline_ldflags" install
+    CFLAGS="$_cflags" \
+    LDFLAGS="$_ldflags" install
 }

@@ -1,9 +1,10 @@
 pkgbase = synapse-continuity
 	pkgdesc = Synapse Continuity broker, encrypted peer transport, and non-activating Qt6 Touch Auxiliary Surface
 	pkgver = 0.1.0.alpha1
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/synapse-linux/synapse-continuity
 	arch = x86_64
+	arch = aarch64
 	license = MIT
 	checkdepends = python
 	makedepends = gcc
@@ -26,7 +27,7 @@ pkgbase = synapse-continuity
 	depends = qt6-quickcontrols2
 	options = !lto
 	options = !debug
-	source = synapse-continuity-d2ac7013cf46ff52ecd1a9dac26a73440bef3e1d.tar.gz::https://codeload.github.com/synapse-linux/synapse-continuity/tar.gz/d2ac7013cf46ff52ecd1a9dac26a73440bef3e1d
-	sha256sums = c391dfd885dedbb95058976fe5bc85163f25d95131e3f9161b5196517800e71a
+	source = synapse-continuity-bb849f9efbd1e3cc299a2aca6fe19e4794ad32b6.tar.gz::https://codeload.github.com/synapse-linux/synapse-continuity/tar.gz/bb849f9efbd1e3cc299a2aca6fe19e4794ad32b6
+	sha256sums = 177958f20020cd43390fb16391305873250a1884c7833fb4a5bdab83fad6372d
 
 pkgname = synapse-continuity
